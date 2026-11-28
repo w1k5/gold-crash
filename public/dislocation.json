@@ -1,5 +1,5 @@
 {
-  "asof_utc": "2026-11-28T00:20:35.638040+00:00",
+  "asof_utc": "2026-11-28T22:40:18.659881+00:00",
   "rule_version": 2,
   "last_confirmed_dislocation_session": null,
   "persistence_applied": false,
@@ -7,7 +7,7 @@
   "watch": true,
   "status": "data_stale",
   "signals_triggered_count": 2,
-  "signals_triggered_count_yesterday": 1,
+  "signals_triggered_count_yesterday": 2,
   "signals_triggered": [
     "credit_stress_proxy",
     "credit_spread_widening_fred"
@@ -30,8 +30,8 @@
       "triggered": false,
       "details": {
         "spy_1d_return_pct": 1.6213192297017676,
-        "spy_intraday_range_pct": 1.308494782655698,
-        "spy_range_z": 0.5038228350411457,
+        "spy_intraday_range_pct": 1.3098691463316012,
+        "spy_range_z": 0.5060886103394548,
         "score_0_1": 0.0,
         "counted_toward_threshold": true,
         "severity_0_100": 0.0
@@ -41,8 +41,8 @@
       "name": "liquidity_degraded_proxy",
       "triggered": false,
       "details": {
-        "spy_dollar_volume_z": -0.893567024214033,
-        "spy_range_z": 0.5038228350411457,
+        "spy_dollar_volume_z": -0.893568296877672,
+        "spy_range_z": 0.5060886103394548,
         "volume_interpretation": "High dollar volume contributes to stress only when paired with elevated range.",
         "score_0_1": 0.0,
         "counted_toward_threshold": true,
