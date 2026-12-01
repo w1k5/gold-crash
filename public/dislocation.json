@@ -1,15 +1,14 @@
 {
-  "asof_utc": "2026-11-29T22:58:49.805583+00:00",
+  "asof_utc": "2026-12-01T07:29:25.732516+00:00",
   "rule_version": 2,
   "last_confirmed_dislocation_session": null,
   "persistence_applied": false,
   "dislocation": false,
   "watch": true,
-  "status": "data_stale",
-  "signals_triggered_count": 2,
+  "status": "stress_building",
+  "signals_triggered_count": 1,
   "signals_triggered_count_yesterday": 2,
   "signals_triggered": [
-    "credit_stress_proxy",
     "credit_spread_widening_fred"
   ],
   "signal_counting": {
@@ -17,9 +16,6 @@
       "forced_flow_proxy_combo",
       "carry_trade_unwind_combo",
       "gold_futures_deleveraging",
-      "funding_stress_sofr_iorb",
-      "repo_rate_volume_dislocation",
-      "rates_volatility_shock",
       "us_jp_spread_compression"
     ],
     "notes": "Lagged VIX and ineligible FRED signals are excluded. Combos and weekly gold positioning are contextual checks, excluded from K-of-N to avoid double counting."
@@ -29,9 +25,9 @@
       "name": "big_down_and_whipsaw",
       "triggered": false,
       "details": {
-        "spy_1d_return_pct": 1.6213192297017676,
-        "spy_intraday_range_pct": 1.3098691463316012,
-        "spy_range_z": 0.5060886103394548,
+        "spy_1d_return_pct": 0.6315871512080795,
+        "spy_intraday_range_pct": 0.9428004837709953,
+        "spy_range_z": -0.10350892878504758,
         "score_0_1": 0.0,
         "counted_toward_threshold": true,
         "severity_0_100": 0.0
@@ -41,8 +37,8 @@
       "name": "liquidity_degraded_proxy",
       "triggered": false,
       "details": {
-        "spy_dollar_volume_z": -0.893568296877672,
-        "spy_range_z": 0.5060886103394548,
+        "spy_dollar_volume_z": -0.01834295172483341,
+        "spy_range_z": -0.10350892878504758,
         "volume_interpretation": "High dollar volume contributes to stress only when paired with elevated range.",
         "score_0_1": 0.0,
         "counted_toward_threshold": true,
@@ -53,10 +49,10 @@
       "name": "volatility_spike",
       "triggered": false,
       "details": {
-        "vix_level": 23.809999465942383,
-        "vix_1d_change_pct": -11.156715881481905,
-        "vix_level_z": 1.4543514394314243,
-        "vix_change_z": -2.673748286735708,
+        "vix_level": 21.959999084472656,
+        "vix_1d_change_pct": -7.76984637952618,
+        "vix_level_z": 0.9554001107126062,
+        "vix_change_z": -2.6737482867357074,
         "vix_eligible": true,
         "score_0_1": 0.0,
         "counted_toward_threshold": true,
@@ -65,26 +61,26 @@
     },
     {
       "name": "credit_stress_proxy",
-      "triggered": true,
+      "triggered": false,
       "details": {
-        "hyg_1d_return_pct": 0.11762149925984566,
-        "spy_1d_return_pct": 1.6213192297017676,
-        "hyg_minus_spy_pct": -1.503697730441922,
-        "score_0_1": 1.0,
-        "margin": 0.003697730441921898,
+        "hyg_1d_return_pct": 0.013055914568305127,
+        "spy_1d_return_pct": 0.6315871512080795,
+        "hyg_minus_spy_pct": -0.6185312366397744,
+        "score_0_1": 0.41235415775984957,
+        "margin": -0.8814687633602256,
         "margin_unit": "%",
         "counted_toward_threshold": true,
-        "severity_0_100": 100.0
+        "severity_0_100": 41.235415775984954
       }
     },
     {
       "name": "credit_spread_widening_fred",
       "triggered": true,
       "details": {
-        "hy_oas_level": 3.77,
-        "hy_oas_5d_change": 0.25,
-        "hy_oas_10d_change": 0.5699999999999998,
-        "hy_oas_z": 2.3958192971852625,
+        "hy_oas_level": 3.68,
+        "hy_oas_5d_change": -0.07999999999999963,
+        "hy_oas_10d_change": 0.4500000000000002,
+        "hy_oas_z": 2.107310406453569,
         "hy_oas_z_window": 504,
         "hy_oas_z_min_periods": 252,
         "hy_oas_z_observations": 504,
@@ -93,7 +89,7 @@
           "hy_oas": {
             "series_id": "BAMLH0A0HYM2",
             "source": "FRED",
-            "source_date": "2026-11-26",
+            "source_date": "2026-11-27",
             "stale_days": 1,
             "lag_tolerance_bdays": 1,
             "cadence": "daily",
@@ -110,116 +106,25 @@
       "name": "funding_stress_sofr_iorb",
       "triggered": false,
       "details": {
-        "sofr_iorb_spread_bp": 5.000000000000027,
-        "sofr_iorb_spread_5d_bp": 4.0000000000000036,
-        "sofr_iorb_spread_z": 1.5237089931357335,
-        "score_0_1": 0.40000000000000036,
+        "sofr_iorb_spread_bp": 8.000000000000007,
+        "sofr_iorb_spread_5d_bp": 6.000000000000005,
+        "sofr_iorb_spread_z": 2.033286203179528,
+        "score_0_1": 0.6000000000000005,
         "source_inputs": {
           "sofr": {
             "series_id": "SOFR",
             "source": "FRED",
-            "source_date": "2026-11-25",
-            "stale_days": 2,
-            "lag_tolerance_bdays": 1,
-            "cadence": "daily",
-            "available": true,
-            "eligible": false
-          },
-          "iorb": {
-            "series_id": "IORB",
-            "source": "FRED",
             "source_date": "2026-11-27",
-            "stale_days": 0,
+            "stale_days": 1,
             "lag_tolerance_bdays": 1,
             "cadence": "daily",
             "available": true,
             "eligible": true
-          }
-        },
-        "eligible": false,
-        "counted_toward_threshold": false,
-        "severity_0_100": 40.000000000000036
-      }
-    },
-    {
-      "name": "repo_rate_volume_dislocation",
-      "triggered": false,
-      "details": {
-        "tgcr_rate": 3.93,
-        "tgcr_rate_5d_change_pct": 0.050000000000000266,
-        "tgcr_rate_z": -0.719867514824573,
-        "tgcr_volume_z": 0.9431342289142,
-        "tgcr_volume_5d_change_pct": -2.489959839357425,
-        "score_0_1": 0.12449799196787126,
-        "source_inputs": {
-          "tgcr_rate": {
-            "series_id": "TGCRRATE",
-            "source": "FRED",
-            "source_date": "2026-11-25",
-            "stale_days": 2,
-            "lag_tolerance_bdays": 1,
-            "cadence": "daily",
-            "available": true,
-            "eligible": false
           },
-          "tgcr_volume": {
-            "series_id": "TGCRVOLUME",
+          "iorb": {
+            "series_id": "IORB",
             "source": "FRED",
-            "source_date": "2026-11-25",
-            "stale_days": 2,
-            "lag_tolerance_bdays": 1,
-            "cadence": "daily",
-            "available": true,
-            "eligible": false
-          }
-        },
-        "eligible": false,
-        "counted_toward_threshold": false,
-        "severity_0_100": 12.449799196787126
-      }
-    },
-    {
-      "name": "rates_volatility_shock",
-      "triggered": false,
-      "details": {
-        "dgs10_rv5_bp": 4.664761515876251,
-        "dgs10_rv5_z": 0.18102845529476944,
-        "dgs10_rv5_5d_change_bp": 1.5406616455135667,
-        "dgs10_5d_change_bp": -19.00000000000004,
-        "score_0_1": 0.5830951894845314,
-        "source_inputs": {
-          "dgs10": {
-            "series_id": "DGS10",
-            "source": "FRED",
-            "source_date": "2026-11-25",
-            "stale_days": 2,
-            "lag_tolerance_bdays": 1,
-            "cadence": "daily",
-            "available": true,
-            "eligible": false
-          }
-        },
-        "eligible": false,
-        "counted_toward_threshold": false,
-        "severity_0_100": 58.309518948453146
-      }
-    },
-    {
-      "name": "yen_strengthening_fast",
-      "triggered": false,
-      "details": {
-        "usdjpy": 159.281005859375,
-        "usdjpy_5d_change_pct": -0.06273699298806612,
-        "usdjpy_20d_change_pct": 0.9174338534899684,
-        "usdjpy_5d_change_z": -0.08412379615039267,
-        "score_0_1": 0.03136849649403306,
-        "margin": -1.9372630070119339,
-        "margin_unit": "% (5D)",
-        "source_inputs": {
-          "usdjpy": {
-            "series_id": "JPY=X",
-            "source": "Yahoo",
-            "source_date": "2026-11-27",
+            "source_date": "2026-11-30",
             "stale_days": 0,
             "lag_tolerance_bdays": 1,
             "cadence": "daily",
@@ -229,20 +134,111 @@
         },
         "eligible": true,
         "counted_toward_threshold": true,
-        "severity_0_100": 3.136849649403306
+        "severity_0_100": 60.00000000000006
+      }
+    },
+    {
+      "name": "repo_rate_volume_dislocation",
+      "triggered": false,
+      "details": {
+        "tgcr_rate": 3.95,
+        "tgcr_rate_5d_change_pct": 0.06000000000000005,
+        "tgcr_rate_z": -0.6870097921606184,
+        "tgcr_volume_z": 0.945268284440354,
+        "tgcr_volume_5d_change_pct": -1.619433198380571,
+        "score_0_1": 0.08097165991902848,
+        "source_inputs": {
+          "tgcr_rate": {
+            "series_id": "TGCRRATE",
+            "source": "FRED",
+            "source_date": "2026-11-27",
+            "stale_days": 1,
+            "lag_tolerance_bdays": 1,
+            "cadence": "daily",
+            "available": true,
+            "eligible": true
+          },
+          "tgcr_volume": {
+            "series_id": "TGCRVOLUME",
+            "source": "FRED",
+            "source_date": "2026-11-27",
+            "stale_days": 1,
+            "lag_tolerance_bdays": 1,
+            "cadence": "daily",
+            "available": true,
+            "eligible": true
+          }
+        },
+        "eligible": true,
+        "counted_toward_threshold": true,
+        "severity_0_100": 8.097165991902848
+      }
+    },
+    {
+      "name": "rates_volatility_shock",
+      "triggered": false,
+      "details": {
+        "dgs10_rv5_bp": 4.841487374764114,
+        "dgs10_rv5_z": 0.2768252094567986,
+        "dgs10_rv5_5d_change_bp": 1.1212723272164586,
+        "dgs10_5d_change_bp": 2.000000000000046,
+        "score_0_1": 0.4034572812303428,
+        "source_inputs": {
+          "dgs10": {
+            "series_id": "DGS10",
+            "source": "FRED",
+            "source_date": "2026-11-27",
+            "stale_days": 1,
+            "lag_tolerance_bdays": 1,
+            "cadence": "daily",
+            "available": true,
+            "eligible": true
+          }
+        },
+        "eligible": true,
+        "counted_toward_threshold": true,
+        "severity_0_100": 40.34572812303428
+      }
+    },
+    {
+      "name": "yen_strengthening_fast",
+      "triggered": false,
+      "details": {
+        "usdjpy": 159.56100463867188,
+        "usdjpy_5d_change_pct": -0.09141496182412112,
+        "usdjpy_20d_change_pct": 1.1134088962673205,
+        "usdjpy_5d_change_z": -0.10757167592587774,
+        "score_0_1": 0.04570748091206056,
+        "margin": -1.9085850381758789,
+        "margin_unit": "% (5D)",
+        "source_inputs": {
+          "usdjpy": {
+            "series_id": "JPY=X",
+            "source": "Yahoo",
+            "source_date": "2026-11-30",
+            "stale_days": 0,
+            "lag_tolerance_bdays": 1,
+            "cadence": "daily",
+            "available": true,
+            "eligible": true
+          }
+        },
+        "eligible": true,
+        "counted_toward_threshold": true,
+        "severity_0_100": 4.570748091206056
       }
     },
     {
       "name": "jgb_price_drop_fast",
       "triggered": false,
       "details": {
-        "jgb_etf_close": 2013.0,
-        "jgb_etf_5d_return_pct": 0.9528585757271779,
-        "jgb_etf_20d_return_pct": 0.9022556390977376,
-        "jgb_etf_5d_return_z": 1.417733861971593,
+        "jgb_etf_close": 2016.0,
+        "jgb_etf_5d_return_pct": 0.34843205574912606,
+        "jgb_etf_20d_return_pct": 0.7496251874062887,
+        "jgb_etf_5d_return_z": 0.6159683079464429,
         "trigger_reason": "5d",
         "score_0_1": 0.0,
-        "margin": -1.952858575727178,
+        "margin": -1.348432055749126,
         "margin_unit": "% (5D)",
         "counted_toward_threshold": true,
         "severity_0_100": 0.0
@@ -252,28 +248,28 @@
       "name": "us_jp_spread_compression",
       "triggered": false,
       "details": {
-        "us_jp_10y_spread_pct": 2.0949999999999998,
-        "us_jp_10y_spread_20d_change_bp": -13.000000000000078,
-        "us_jp_10y_spread_20d_change_z": -0.3903165512833492,
-        "score_0_1": 0.37142857142857366,
-        "margin": -21.999999999999922,
+        "us_jp_10y_spread_pct": 2.1850000000000005,
+        "us_jp_10y_spread_20d_change_bp": 0.0,
+        "us_jp_10y_spread_20d_change_z": 0.20355547887567285,
+        "score_0_1": 0.0,
+        "margin": -35.0,
         "margin_unit": "bp (20D)",
         "source_inputs": {
           "dgs10": {
             "series_id": "DGS10",
             "source": "FRED",
-            "source_date": "2026-11-25",
-            "stale_days": 2,
+            "source_date": "2026-11-27",
+            "stale_days": 1,
             "lag_tolerance_bdays": 1,
             "cadence": "daily",
             "available": true,
-            "eligible": false
+            "eligible": true
           },
           "jgb10": {
             "series_id": "IRLTLT01JPM156N",
             "source": "FRED",
             "source_date": "2026-10-01",
-            "stale_days": 41,
+            "stale_days": 42,
             "lag_tolerance_bdays": 35,
             "cadence": "monthly",
             "available": true,
@@ -282,7 +278,7 @@
         },
         "eligible": false,
         "counted_toward_threshold": false,
-        "severity_0_100": 37.142857142857366
+        "severity_0_100": 0.0
       }
     },
     {
@@ -302,8 +298,8 @@
       "name": "everything_sells_together",
       "triggered": false,
       "details": {
-        "spy_1d_return_pct": 1.6213192297017676,
-        "gld_1d_return_pct": 2.1224557735117777,
+        "spy_1d_return_pct": 0.6315871512080795,
+        "gld_1d_return_pct": -0.6728469022330485,
         "score_0_1": 0.0,
         "counted_toward_threshold": true,
         "severity_0_100": 0.0
@@ -313,10 +309,10 @@
       "name": "forced_flow_proxy_combo",
       "triggered": false,
       "details": {
-        "spy_1d_return_pct": 1.6213192297017676,
-        "hyg_minus_spy_pct": -1.503697730441922,
-        "vix_level": 23.809999465942383,
-        "vix_1d_change_pct": -11.156715881481905,
+        "spy_1d_return_pct": 0.6315871512080795,
+        "hyg_minus_spy_pct": -0.6185312366397744,
+        "vix_level": 21.959999084472656,
+        "vix_1d_change_pct": -7.76984637952618,
         "score_0_1": 0.0,
         "counted_toward_threshold": false,
         "severity_0_100": 0.0
@@ -326,10 +322,10 @@
       "name": "breadth_deterioration_rsp_spy",
       "triggered": false,
       "details": {
-        "rsp_spy_ratio": 0.2998407330386552,
-        "rsp_spy_20d_return_pct": 4.83796992233394,
-        "rsp_spy_60d_return_pct": 4.952479795838505,
-        "rsp_spy_20d_return_z": 2.103676136615246,
+        "rsp_spy_ratio": 0.2970310566289043,
+        "rsp_spy_20d_return_pct": 2.8227309439945003,
+        "rsp_spy_60d_return_pct": 4.365141464478173,
+        "rsp_spy_20d_return_z": 1.2609667778367883,
         "score_0_1": 0.0,
         "counted_toward_threshold": true,
         "severity_0_100": 0.0
@@ -337,111 +333,107 @@
     },
     {
       "name": "gold_futures_deleveraging",
-      "triggered": false,
+      "triggered": true,
       "details": {
-        "eligible": false,
+        "eligible": true,
         "available": true,
-        "score_0_1": 0.0,
+        "score_0_1": 0.1876989167161149,
         "source_inputs": {
           "cftc_gold": {
-            "source_date": "2026-11-17",
-            "stale_days": 8,
+            "source_date": "2026-11-24",
+            "stale_days": 4,
             "lag_tolerance_bdays": 7,
             "cadence": "weekly",
             "available": true,
-            "eligible": false
+            "eligible": true
           },
           "gld_holdings": {
-            "source_date": "2026-11-25",
-            "stale_days": 2,
+            "source_date": "2026-11-30",
+            "stale_days": 0,
             "lag_tolerance_bdays": 1,
             "cadence": "daily",
             "available": true,
-            "eligible": false
+            "eligible": true
           }
         },
         "source_url": "https://publicreporting.cftc.gov/resource/72hh-3qpy.json",
         "note": "Weekly positioning proxy; does not establish forced liquidation or investor motivation.",
         "holdings_scope": "GLD only; not aggregate gold ETF or physical demand.",
-        "report_date": "2026-11-17",
-        "previous_report_date": "2026-11-10",
+        "report_date": "2026-11-24",
+        "previous_report_date": "2026-11-17",
         "report_interval_days": 7,
-        "open_interest_contracts": 407834.0,
-        "open_interest_change_contracts": 3109.0,
-        "open_interest_change_pct": 0.768175921922293,
-        "managed_money_net_contracts": 102942.0,
-        "managed_money_net_change_contracts": -9399.0,
-        "managed_money_net_change_pct_of_prior_oi": -2.322317623077398,
-        "managed_money_spreading_change_contracts": 4148.0,
-        "gld_report_interval_return_pct": -4.570060384090535,
-        "gld_holdings_report_interval_change_pct": 0.6198307459077679,
+        "open_interest_contracts": 373563.0,
+        "open_interest_change_contracts": -34271.0,
+        "open_interest_change_pct": -8.403173840337,
+        "managed_money_net_contracts": 101411.0,
+        "managed_money_net_change_contracts": -1531.0,
+        "managed_money_net_change_pct_of_prior_oi": -0.3753978334322298,
+        "managed_money_spreading_change_contracts": -10493.0,
+        "gld_report_interval_return_pct": -7.668519614391778,
+        "gld_holdings_report_interval_change_pct": -2.0377999008277192,
         "etf_buying_vs_futures_selling": false,
         "thresholds": "Open interest change < 0 AND managed-money net change < 0 AND matched GLD return < 0",
         "counted_toward_threshold": false,
-        "severity_0_100": 0.0
+        "severity_0_100": 18.76989167161149
       }
     }
   ],
   "dashboard": {
-    "crash_risk_score_1_5d": 25.0,
-    "fragility_score_1_3m": 20.0,
+    "crash_risk_score_1_5d": 25.126792784948258,
+    "fragility_score_1_3m": 19.372689288687354,
     "liquidity_regime_label": "Normal",
-    "confidence_score": 10.0,
+    "confidence_score": 40.0,
     "confidence_penalties": {
       "vix": 0,
       "hy_oas": 5,
-      "sofr": 10,
+      "sofr": 5,
       "iorb": 0,
-      "tgcr_rate": 10,
-      "tgcr_volume": 10,
-      "dgs10": 10,
+      "tgcr_rate": 5,
+      "tgcr_volume": 5,
+      "dgs10": 5,
       "usdjpy": 0,
-      "jgb10": 30,
-      "cftc_gold": 5,
-      "gld_holdings": 10
+      "jgb10": 35,
+      "cftc_gold": 0,
+      "gld_holdings": 0
     },
     "confidence_notes": "Input-freshness score, not a probability. Daily observation lags reduce confidence; weekly/monthly series use cadence tolerances.",
     "pillar_scores": {
-      "liquidity_funding": 0.0,
-      "credit_stress": 100.0,
-      "volatility_convexity": 0.0,
+      "liquidity_funding": 8.097165991902848,
+      "credit_stress": 70.61770788799248,
+      "volatility_convexity": 20.17286406151714,
       "correlation_liquidation": 0.0,
       "structure_fragility": 0.0,
-      "gold_deleveraging": 0.0
+      "gold_deleveraging": 18.76989167161149
     },
     "top_drivers": [
-      {
-        "name": "credit_stress_proxy",
-        "severity_0_100": 100.0
-      },
       {
         "name": "credit_spread_widening_fred",
         "severity_0_100": 100.0
       },
       {
-        "name": "yen_strengthening_fast",
-        "severity_0_100": 3.136849649403306
+        "name": "funding_stress_sofr_iorb",
+        "severity_0_100": 60.00000000000006
+      },
+      {
+        "name": "credit_stress_proxy",
+        "severity_0_100": 41.235415775984954
       }
     ]
   },
   "data_dates": {
-    "equity_session_date": "2026-11-27",
-    "equities_close_utc": "2026-11-27T14:30:00+00:00",
-    "vix_close_utc": "2026-11-27T08:00:00+00:00",
+    "equity_session_date": "2026-11-30",
+    "equities_close_utc": "2026-11-30T14:30:00+00:00",
+    "vix_close_utc": "2026-11-30T08:00:00+00:00",
     "vix_stale_days": 0,
-    "data_stale": true,
+    "data_stale": false,
     "stale_reasons": [
-      "sofr_stale",
-      "tgcr_rate_stale",
-      "tgcr_volume_stale",
-      "dgs10_stale",
       "jgb10_stale"
     ],
     "fred_inputs": {
       "hy_oas": {
         "series_id": "BAMLH0A0HYM2",
         "source": "FRED",
-        "source_date": "2026-11-26",
+        "source_date": "2026-11-27",
         "stale_days": 1,
         "lag_tolerance_bdays": 1,
         "cadence": "daily",
@@ -451,17 +443,17 @@
       "sofr": {
         "series_id": "SOFR",
         "source": "FRED",
-        "source_date": "2026-11-25",
-        "stale_days": 2,
+        "source_date": "2026-11-27",
+        "stale_days": 1,
         "lag_tolerance_bdays": 1,
         "cadence": "daily",
         "available": true,
-        "eligible": false
+        "eligible": true
       },
       "iorb": {
         "series_id": "IORB",
         "source": "FRED",
-        "source_date": "2026-11-27",
+        "source_date": "2026-11-30",
         "stale_days": 0,
         "lag_tolerance_bdays": 1,
         "cadence": "daily",
@@ -471,37 +463,37 @@
       "tgcr_rate": {
         "series_id": "TGCRRATE",
         "source": "FRED",
-        "source_date": "2026-11-25",
-        "stale_days": 2,
+        "source_date": "2026-11-27",
+        "stale_days": 1,
         "lag_tolerance_bdays": 1,
         "cadence": "daily",
         "available": true,
-        "eligible": false
+        "eligible": true
       },
       "tgcr_volume": {
         "series_id": "TGCRVOLUME",
         "source": "FRED",
-        "source_date": "2026-11-25",
-        "stale_days": 2,
+        "source_date": "2026-11-27",
+        "stale_days": 1,
         "lag_tolerance_bdays": 1,
         "cadence": "daily",
         "available": true,
-        "eligible": false
+        "eligible": true
       },
       "dgs10": {
         "series_id": "DGS10",
         "source": "FRED",
-        "source_date": "2026-11-25",
-        "stale_days": 2,
+        "source_date": "2026-11-27",
+        "stale_days": 1,
         "lag_tolerance_bdays": 1,
         "cadence": "daily",
         "available": true,
-        "eligible": false
+        "eligible": true
       },
       "usdjpy": {
         "series_id": "JPY=X",
         "source": "Yahoo",
-        "source_date": "2026-11-27",
+        "source_date": "2026-11-30",
         "stale_days": 0,
         "lag_tolerance_bdays": 1,
         "cadence": "daily",
@@ -512,7 +504,7 @@
         "series_id": "IRLTLT01JPM156N",
         "source": "FRED",
         "source_date": "2026-10-01",
-        "stale_days": 41,
+        "stale_days": 42,
         "lag_tolerance_bdays": 35,
         "cadence": "monthly",
         "available": true,
@@ -521,20 +513,20 @@
     },
     "gold_inputs": {
       "cftc_gold": {
-        "source_date": "2026-11-17",
-        "stale_days": 8,
+        "source_date": "2026-11-24",
+        "stale_days": 4,
         "lag_tolerance_bdays": 7,
         "cadence": "weekly",
         "available": true,
-        "eligible": false
+        "eligible": true
       },
       "gld_holdings": {
-        "source_date": "2026-11-25",
-        "stale_days": 2,
+        "source_date": "2026-11-30",
+        "stale_days": 0,
         "lag_tolerance_bdays": 1,
         "cadence": "daily",
         "available": true,
-        "eligible": false
+        "eligible": true
       }
     }
   },
