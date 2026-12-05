@@ -1,5 +1,5 @@
 {
-  "asof_utc": "2026-12-04T23:38:19.518635+00:00",
+  "asof_utc": "2026-12-05T22:55:12.121089+00:00",
   "rule_version": 2,
   "last_confirmed_dislocation_session": null,
   "persistence_applied": false,
@@ -24,19 +24,19 @@
       "triggered": false,
       "details": {
         "spy_1d_return_pct": -1.5016607180825314,
-        "spy_intraday_range_pct": 1.4469610389523293,
-        "spy_range_z": 0.7231712953814103,
-        "score_0_1": 0.5787844155809317,
+        "spy_intraday_range_pct": 1.4462736306050292,
+        "spy_range_z": 0.7220371280238457,
+        "score_0_1": 0.5785094522420117,
         "counted_toward_threshold": true,
-        "severity_0_100": 57.87844155809317
+        "severity_0_100": 57.85094522420117
       }
     },
     {
       "name": "liquidity_degraded_proxy",
       "triggered": false,
       "details": {
-        "spy_dollar_volume_z": -0.34029026959940273,
-        "spy_range_z": 0.7231712953814103,
+        "spy_dollar_volume_z": -0.29161573931734214,
+        "spy_range_z": 0.7220371280238457,
         "volume_interpretation": "High dollar volume contributes to stress only when paired with elevated range.",
         "score_0_1": 0.0,
         "counted_toward_threshold": true,
@@ -202,12 +202,12 @@
       "name": "yen_strengthening_fast",
       "triggered": false,
       "details": {
-        "usdjpy": 160.70599365234375,
-        "usdjpy_5d_change_pct": 0.8946376156280911,
-        "usdjpy_20d_change_pct": 1.4833566581268665,
-        "usdjpy_5d_change_z": 0.6385505299967679,
+        "usdjpy": 160.93499755859375,
+        "usdjpy_5d_change_pct": 1.0384111340174584,
+        "usdjpy_20d_change_pct": 1.6279690933316715,
+        "usdjpy_5d_change_z": 0.7481422733543469,
         "score_0_1": 0.0,
-        "margin": -2.894637615628091,
+        "margin": -3.0384111340174584,
         "margin_unit": "% (5D)",
         "source_inputs": {
           "usdjpy": {
@@ -410,7 +410,7 @@
       },
       {
         "name": "big_down_and_whipsaw",
-        "severity_0_100": 57.87844155809317
+        "severity_0_100": 57.85094522420117
       },
       {
         "name": "volatility_spike",
