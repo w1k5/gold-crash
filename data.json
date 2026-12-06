@@ -38,7 +38,7 @@
         "max_drawdown_pctile_5y": 2,
         "max_drawdown_pctile_5y_explain": null,
         "ret": 0.8302733773890566,
-        "ret_pctile_5y": 31,
+        "ret_pctile_5y": 30,
         "ret_pctile_5y_explain": null
       },
       "5Y": {
@@ -121,7 +121,7 @@
       "price_crack": true
     },
     "persistence": {
-      "red_enter_streak": 17,
+      "red_enter_streak": 18,
       "red_exit_streak": 0,
       "stability_streak": 0
     },
@@ -322,5 +322,5 @@
     "gld_prices": "https://query1.finance.yahoo.com/v8/finance/chart/GLD?interval=1d&range=10y",
     "t10yie": "https://fred.stlouisfed.org/series/T10YIE"
   },
-  "updated_at": "2026-12-05T15:00:25.046847-05:00"
+  "updated_at": "2026-12-06T14:59:38.390368-05:00"
 }
