@@ -1,13 +1,13 @@
 {
   "metrics": {
     "flows": {
-      "holdings_change_21d_pct": -0.004760711601102529,
-      "holdings_change_21d_pct_pctile_5y": 41,
+      "holdings_change_21d_pct": -0.00584328838742533,
+      "holdings_change_21d_pct_pctile_5y": 40,
       "holdings_change_21d_pct_pctile_5y_explain": null,
-      "holdings_change_5d_pct": 0.004708720862357395,
-      "holdings_change_5d_pct_pctile_5y": 73,
+      "holdings_change_5d_pct": 0.006372339183562234,
+      "holdings_change_5d_pct_pctile_5y": 80,
       "holdings_change_5d_pct_pctile_5y_explain": null,
-      "holdings_today_tonnes": 1032.72
+      "holdings_today_tonnes": 1034.43
     },
     "gld_price": 346.9100036621094,
     "horizons": {
@@ -64,46 +64,46 @@
     },
     "ma_200": 400.207149810791,
     "macro": {
-      "breakeven_10y_change_1m_bp": -19.0,
-      "breakeven_10y_today": 2.11,
-      "corr_gld_ret_vs_real_yield_chg_20d": 0.03401723984262682,
+      "breakeven_10y_change_1m_bp": -14.0,
+      "breakeven_10y_today": 2.12,
+      "corr_gld_ret_vs_real_yield_chg_20d": 0.03613301493298774,
       "corr_gld_ret_vs_real_yield_chg_20d_pctile_5y": 88,
       "corr_gld_ret_vs_real_yield_chg_20d_pctile_5y_explain": null,
       "cut_style_classifier": {
         "explain": [
           "cuts_priced=False",
-          "dgs2_1m_bp=27.00",
-          "dgs10_1m_bp=17.00",
-          "be10_1m_bp=-19.00",
-          "real10_1m_bp=33.00",
-          "disinflation_ratio=1.12"
+          "dgs2_1m_bp=18.00",
+          "dgs10_1m_bp=6.00",
+          "be10_1m_bp=-14.00",
+          "real10_1m_bp=25.00",
+          "disinflation_ratio=2.33"
         ],
         "inputs": {
-          "breakeven_10y_change_1m_bp": -19.0,
-          "breakeven_10y_today": 2.11,
-          "disinflation_ratio": 1.1176470588235294,
-          "nominal_10y_change_1m_bp": 17.0,
-          "nominal_10y_today": 5.08,
-          "nominal_2y_change_1m_bp": 27.0,
-          "nominal_2y_change_3m_bp": 47.0,
-          "nominal_2y_today": 4.86,
-          "real_10y_change_1m_bp": 33.0
+          "breakeven_10y_change_1m_bp": -14.0,
+          "breakeven_10y_today": 2.12,
+          "disinflation_ratio": 2.3333333333333335,
+          "nominal_10y_change_1m_bp": 6.0,
+          "nominal_10y_today": 5.01,
+          "nominal_2y_change_1m_bp": 18.0,
+          "nominal_2y_change_3m_bp": 40.0,
+          "nominal_2y_today": 4.79,
+          "real_10y_change_1m_bp": 25.0
         },
         "label": "NO_CUTS_PRICED",
         "score": 0
       },
-      "nominal_10y_change_1m_bp": 17.0,
-      "nominal_10y_today": 5.08,
-      "nominal_2y_change_1m_bp": 27.0,
-      "nominal_2y_change_3m_bp": 47.0,
-      "nominal_2y_today": 4.86,
-      "real_yield_change_1m_bp": 33.0,
-      "real_yield_change_1m_bp_pctile_5y": 86,
+      "nominal_10y_change_1m_bp": 6.0,
+      "nominal_10y_today": 5.01,
+      "nominal_2y_change_1m_bp": 18.0,
+      "nominal_2y_change_3m_bp": 40.0,
+      "nominal_2y_today": 4.79,
+      "real_yield_change_1m_bp": 25.0,
+      "real_yield_change_1m_bp_pctile_5y": 79,
       "real_yield_change_1m_bp_pctile_5y_explain": null,
-      "real_yield_change_3m_bp": 51.0,
-      "real_yield_change_3m_bp_pctile_5y": 82,
+      "real_yield_change_3m_bp": 45.0,
+      "real_yield_change_3m_bp_pctile_5y": 78,
       "real_yield_change_3m_bp_pctile_5y_explain": null,
-      "real_yield_today": 2.95
+      "real_yield_today": 2.9
     },
     "pct_above_200dma": -0.13317389800227036,
     "pct_above_200dma_pctile_5y": 1,
@@ -121,7 +121,7 @@
       "price_crack": true
     },
     "persistence": {
-      "red_enter_streak": 18,
+      "red_enter_streak": 19,
       "red_exit_streak": 0,
       "stability_streak": 0
     },
@@ -172,7 +172,7 @@
           "unit": "fraction"
         },
         {
-          "current": -0.004760711601102529,
+          "current": -0.00584328838742533,
           "distance": 0.0,
           "fired": true,
           "note": "Flow divergence only evaluated when 3M return > 0 and 1M return > 0.",
@@ -181,8 +181,8 @@
           "unit": "fraction"
         },
         {
-          "current": 33.0,
-          "distance": -8.0,
+          "current": 25.0,
+          "distance": 0.0,
           "fired": false,
           "note": null,
           "threshold": "Real yield 1M change < +25 bp",
@@ -201,8 +201,8 @@
           "unit": "fraction"
         },
         {
-          "current": -0.004760711601102529,
-          "distance": -0.01523928839889747,
+          "current": -0.00584328838742533,
+          "distance": -0.01415671161257467,
           "fired": false,
           "note": null,
           "threshold": "\u2264 -2%",
@@ -210,8 +210,8 @@
           "unit": "fraction"
         },
         {
-          "current": 0.004708720862357395,
-          "distance": -0.014708720862357395,
+          "current": 0.006372339183562234,
+          "distance": -0.016372339183562234,
           "fired": false,
           "note": null,
           "threshold": "\u2264 -1%",
@@ -219,7 +219,7 @@
           "unit": "fraction"
         },
         {
-          "current": 33.0,
+          "current": 25.0,
           "distance": 0.0,
           "fired": true,
           "note": null,
@@ -228,10 +228,10 @@
           "unit": "bp"
         },
         {
-          "current": 33.0,
-          "distance": -23.0,
+          "current": 25.0,
+          "distance": -15.0,
           "fired": false,
-          "note": "20D corr: 0.03",
+          "note": "20D corr: 0.04",
           "threshold": "Corr \u2264 -0.40 & 1M real yield \u2265 +10 bp",
           "trigger": "RED composite: macro follow-through",
           "unit": "bp"
@@ -257,8 +257,8 @@
           "unit": "fraction"
         },
         {
-          "current": 33.0,
-          "distance": 17.0,
+          "current": 25.0,
+          "distance": 25.0,
           "fired": false,
           "note": null,
           "threshold": "\u2265 +50 bp",
@@ -293,7 +293,7 @@
           "unit": "pctile"
         },
         {
-          "current": 41.0,
+          "current": 40.0,
           "distance": 0.0,
           "fired": true,
           "note": null,
@@ -302,9 +302,9 @@
           "unit": "pctile"
         },
         {
-          "current": 86.0,
-          "distance": -6.0,
-          "fired": false,
+          "current": 79.0,
+          "distance": 0.0,
+          "fired": true,
           "note": null,
           "threshold": "Real yield change percentile < 80",
           "trigger": "Real yield percentile benign",
@@ -322,5 +322,5 @@
     "gld_prices": "https://query1.finance.yahoo.com/v8/finance/chart/GLD?interval=1d&range=10y",
     "t10yie": "https://fred.stlouisfed.org/series/T10YIE"
   },
-  "updated_at": "2026-12-06T14:59:38.390368-05:00"
+  "updated_at": "2026-12-07T20:30:04.812186-05:00"
 }
