@@ -1,5 +1,5 @@
 {
-  "asof_utc": "2026-12-12T08:34:22.420140+00:00",
+  "asof_utc": "2026-12-13T06:43:59.103327+00:00",
   "rule_version": 2,
   "last_confirmed_dislocation_session": null,
   "persistence_applied": false,
@@ -7,7 +7,7 @@
   "watch": false,
   "status": "normal",
   "signals_triggered_count": 0,
-  "signals_triggered_count_yesterday": 3,
+  "signals_triggered_count_yesterday": 0,
   "signals_triggered": [],
   "signal_counting": {
     "excluded_from_threshold": [
