@@ -121,7 +121,7 @@
       "price_crack": true
     },
     "persistence": {
-      "red_enter_streak": 23,
+      "red_enter_streak": 24,
       "red_exit_streak": 0,
       "stability_streak": 0
     },
@@ -320,5 +320,5 @@
     "gld_prices": "https://query1.finance.yahoo.com/v8/finance/chart/GLD?interval=1d&range=10y",
     "t10yie": "https://fred.stlouisfed.org/series/T10YIE"
   },
-  "updated_at": "2026-12-12T00:22:47.746749-05:00"
+  "updated_at": "2026-12-12T23:00:45.675498-05:00"
 }
