@@ -1,13 +1,13 @@
 {
   "metrics": {
     "flows": {
-      "holdings_change_21d_pct": -0.007474429583005478,
+      "holdings_change_21d_pct": -0.006935105851615656,
       "holdings_change_21d_pct_pctile_5y": 38,
       "holdings_change_21d_pct_pctile_5y_explain": null,
-      "holdings_change_5d_pct": 0.0016558215198698872,
-      "holdings_change_5d_pct_pctile_5y": 61,
+      "holdings_change_5d_pct": -0.0005510281024333787,
+      "holdings_change_5d_pct_pctile_5y": 49,
       "holdings_change_5d_pct_pctile_5y_explain": null,
-      "holdings_today_tonnes": 1034.43
+      "holdings_today_tonnes": 1033.86
     },
     "gld_price": 340.7900085449219,
     "horizons": {
@@ -121,7 +121,7 @@
       "price_crack": true
     },
     "persistence": {
-      "red_enter_streak": 24,
+      "red_enter_streak": 25,
       "red_exit_streak": 0,
       "stability_streak": 0
     },
@@ -170,7 +170,7 @@
           "unit": "fraction"
         },
         {
-          "current": -0.007474429583005478,
+          "current": -0.006935105851615656,
           "distance": 0.0,
           "fired": true,
           "note": "Flow divergence only evaluated when 3M return > 0 and 1M return > 0.",
@@ -199,8 +199,8 @@
           "unit": "fraction"
         },
         {
-          "current": -0.007474429583005478,
-          "distance": -0.012525570416994522,
+          "current": -0.006935105851615656,
+          "distance": -0.013064894148384344,
           "fired": false,
           "note": null,
           "threshold": "\u2264 -2%",
@@ -208,8 +208,8 @@
           "unit": "fraction"
         },
         {
-          "current": 0.0016558215198698872,
-          "distance": -0.011655821519869887,
+          "current": -0.0005510281024333787,
+          "distance": -0.00944897189756662,
           "fired": false,
           "note": null,
           "threshold": "\u2264 -1%",
@@ -320,5 +320,5 @@
     "gld_prices": "https://query1.finance.yahoo.com/v8/finance/chart/GLD?interval=1d&range=10y",
     "t10yie": "https://fred.stlouisfed.org/series/T10YIE"
   },
-  "updated_at": "2026-12-12T23:00:45.675498-05:00"
+  "updated_at": "2026-12-13T22:26:27.453089-05:00"
 }
