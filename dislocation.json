@@ -1,5 +1,5 @@
 {
-  "asof_utc": "2026-12-13T06:43:59.103327+00:00",
+  "asof_utc": "2026-12-14T06:54:52.920283+00:00",
   "rule_version": 2,
   "last_confirmed_dislocation_session": null,
   "persistence_applied": false,
@@ -205,7 +205,7 @@
         "usdjpy": 161.55999755859375,
         "usdjpy_5d_change_pct": 0.3883555531620342,
         "usdjpy_20d_change_pct": 1.1431530558798864,
-        "usdjpy_5d_change_z": 0.24569580727254708,
+        "usdjpy_5d_change_z": 0.24569580727254695,
         "score_0_1": 0.0,
         "margin": -2.388355553162034,
         "margin_unit": "% (5D)",
@@ -230,13 +230,13 @@
       "name": "jgb_price_drop_fast",
       "triggered": false,
       "details": {
-        "jgb_etf_close": 2037.0,
-        "jgb_etf_5d_return_pct": 1.799100449775115,
-        "jgb_etf_20d_return_pct": 1.7482517482517501,
-        "jgb_etf_5d_return_z": 2.5128011806188026,
+        "jgb_etf_close": 2039.0,
+        "jgb_etf_5d_return_pct": 1.5438247011952289,
+        "jgb_etf_20d_return_pct": 2.6686807653575118,
+        "jgb_etf_5d_return_z": 2.1665676647183916,
         "trigger_reason": "5d",
         "score_0_1": 0.0,
-        "margin": -2.799100449775115,
+        "margin": -2.543824701195229,
         "margin_unit": "% (5D)",
         "counted_toward_threshold": true,
         "severity_0_100": 0.0
@@ -346,8 +346,8 @@
             "eligible": true
           },
           "gld_holdings": {
-            "source_date": "2026-12-10",
-            "stale_days": 1,
+            "source_date": "2026-12-11",
+            "stale_days": 0,
             "lag_tolerance_bdays": 1,
             "cadence": "daily",
             "available": true,
@@ -380,7 +380,7 @@
     "crash_risk_score_1_5d": 11.254998671008199,
     "fragility_score_1_3m": 9.003998936806559,
     "liquidity_regime_label": "Normal",
-    "confidence_score": 10.0,
+    "confidence_score": 15.0,
     "confidence_penalties": {
       "vix": 0,
       "hy_oas": 5,
@@ -392,7 +392,7 @@
       "usdjpy": 0,
       "jgb10": 60,
       "cftc_gold": 0,
-      "gld_holdings": 5
+      "gld_holdings": 0
     },
     "confidence_notes": "Input-freshness score, not a probability. Daily observation lags reduce confidence; weekly/monthly series use cadence tolerances.",
     "pillar_scores": {
@@ -519,8 +519,8 @@
         "eligible": true
       },
       "gld_holdings": {
-        "source_date": "2026-12-10",
-        "stale_days": 1,
+        "source_date": "2026-12-11",
+        "stale_days": 0,
         "lag_tolerance_bdays": 1,
         "cadence": "daily",
         "available": true,
