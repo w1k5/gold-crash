@@ -1,18 +1,19 @@
 {
   "title": "Silver Risk Monitor (SLV)",
   "subtitle": "Outcome first: regime, drivers, and what changes next.",
-  "as_of": "2026-12-16",
-  "data_dates": "SLV through 2026-12-16 \u00b7 FRED through 2026-12-16",
+  "as_of": "2026-12-17",
+  "data_dates": "SLV through 2026-12-17 \u00b7 FRED through 2026-12-16",
   "regime": "RED",
   "stability": {
-    "score_0_100": 0,
+    "score_0_100": 65,
     "is_stabilizing": false,
-    "label": "unstable",
-    "streak": 0,
-    "reasons": [],
-    "missing": [
+    "label": "early_stabilizing",
+    "streak": 1,
+    "reasons": [
       "shock_falling",
-      "drawdown_stabilizing",
+      "drawdown_stabilizing"
+    ],
+    "missing": [
       "range_contracting",
       "credit_stress_cooling"
     ]
@@ -21,9 +22,9 @@
   "confidence": "High",
   "regime_description": "Breakdown / stress regime driven by deep drawdown, credit stress.",
   "top_drivers": [
-    "Trend/extension score is 37/100 (distance vs 200DMA: -34.09%)",
-    "Vol/shock score is 68/100 (20D realized vol percentile: 96th)",
-    "Risk appetite score is 96/100 (HY spread level: 3.91)"
+    "Trend/extension score is 43/100 (distance vs 200DMA: -32.09%)",
+    "Vol/shock score is 72/100 (20D realized vol percentile: 95th)",
+    "Risk appetite score is 93/100 (HY spread level: 3.89)"
   ],
   "triggers": [
     "deep_drawdown",
@@ -40,26 +41,26 @@
     ]
   },
   "now_cards": {
-    "event_risk_1_5d": 68,
-    "fragility_1_3m": 62,
+    "event_risk_1_5d": 72,
+    "fragility_1_3m": 64,
     "liquidity_regime": "Risk-off"
   },
   "pillars": [
     {
       "name": "Trend / Extension",
-      "score": 37,
+      "score": 43,
       "metrics": [
-        "Distance vs 200DMA: -34.09%",
-        "20D momentum: -10.30%",
-        "63D drawdown: -37.02%"
+        "Distance vs 200DMA: -32.09%",
+        "20D momentum: -3.46%",
+        "63D drawdown: -35.30%"
       ]
     },
     {
       "name": "Vol / Shock",
-      "score": 68,
+      "score": 72,
       "metrics": [
-        "Realized vol (20D): 60.36%",
-        "1D drop percentile: 40th",
+        "Realized vol (20D): 59.40%",
+        "1D drop percentile: 50th",
         "Whipsaw flag: quiet"
       ]
     },
@@ -74,10 +75,10 @@
     },
     {
       "name": "Risk appetite",
-      "score": 96,
+      "score": 93,
       "metrics": [
-        "HY spread level: 3.91",
-        "HY spread 1M change: +0.68",
+        "HY spread level: 3.89",
+        "HY spread 1M change: +0.55",
         "Regime: Risk-off"
       ]
     }
@@ -86,30 +87,30 @@
     {
       "name": "Distance above 200DMA",
       "state": "Quiet",
-      "last": "-34.09%",
+      "last": "-32.09%",
       "percentile": "1st",
-      "sparkline": "\u2584\u2587\u2582\u2582\u2581\u2582\u2582"
+      "sparkline": "\u2587\u2582\u2582\u2581\u2582\u2582\u2583"
     },
     {
       "name": "20D momentum",
       "state": "Quiet",
-      "last": "-10.30%",
-      "percentile": "11th",
-      "sparkline": "\u2581\u2587\u2581\u2583\u2582\u2586\u2585"
+      "last": "-3.46%",
+      "percentile": "30th",
+      "sparkline": "\u2584\u2581\u2582\u2581\u2584\u2583\u2587"
     },
     {
       "name": "20D realized volatility",
       "state": "Triggered",
-      "last": "+60.36%",
-      "percentile": "96th",
-      "sparkline": "\u2581\u2582\u2586\u2586\u2587\u2586\u2586"
+      "last": "+59.40%",
+      "percentile": "95th",
+      "sparkline": "\u2581\u2586\u2586\u2587\u2586\u2586\u2585"
     },
     {
       "name": "1D down move severity",
       "state": "Quiet",
-      "last": "0.86%",
-      "percentile": "40th",
-      "sparkline": "\u2581\u2581\u2587\u2581\u2584\u2581\u2581"
+      "last": "0.00%",
+      "percentile": "50th",
+      "sparkline": "\u2581\u2587\u2581\u2584\u2581\u2581\u2581"
     },
     {
       "name": "DFII10 1M change",
@@ -128,9 +129,9 @@
     {
       "name": "HY spread level",
       "state": "Triggered",
-      "last": "+3.91",
-      "percentile": "96th",
-      "sparkline": "\u2581\u2581\u2581\u2584\u2584\u2585\u2587"
+      "last": "+3.89",
+      "percentile": "93rd",
+      "sparkline": "\u2581\u2581\u2584\u2584\u2585\u2587\u2586"
     }
   ],
   "rules": [
