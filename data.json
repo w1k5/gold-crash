@@ -101,7 +101,7 @@
       "real_yield_change_1m_bp_pctile_5y": 38,
       "real_yield_change_1m_bp_pctile_5y_explain": null,
       "real_yield_change_3m_bp": 18.0,
-      "real_yield_change_3m_bp_pctile_5y": 51,
+      "real_yield_change_3m_bp_pctile_5y": 50,
       "real_yield_change_3m_bp_pctile_5y_explain": null,
       "real_yield_today": 2.86
     },
@@ -121,9 +121,9 @@
       "price_crack": true
     },
     "persistence": {
-      "red_enter_streak": 31,
+      "red_enter_streak": 32,
       "red_exit_streak": 0,
-      "stability_streak": 6
+      "stability_streak": 7
     },
     "primary_horizon": "3M",
     "reasons": [
@@ -149,7 +149,7 @@
         "macro_followthrough_cooling"
       ],
       "score_0_100": 69,
-      "streak": 6
+      "streak": 7
     },
     "state": "RED",
     "transitions": {
@@ -323,5 +323,5 @@
     "gld_prices": "https://query1.finance.yahoo.com/v8/finance/chart/GLD?interval=1d&range=10y",
     "t10yie": "https://fred.stlouisfed.org/series/T10YIE"
   },
-  "updated_at": "2026-12-19T11:40:02.707606-05:00"
+  "updated_at": "2026-12-20T11:58:26.526466-05:00"
 }
