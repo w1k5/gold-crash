@@ -1,20 +1,20 @@
 {
   "title": "Silver Risk Monitor (SLV)",
   "subtitle": "Outcome first: regime, drivers, and what changes next.",
-  "as_of": "2026-12-23",
-  "data_dates": "SLV through 2026-12-23 \u00b7 FRED through 2026-12-22",
+  "as_of": "2026-12-24",
+  "data_dates": "SLV through 2026-12-24 \u00b7 FRED through 2026-12-23",
   "regime": "RED",
   "stability": {
-    "score_0_100": 65,
-    "is_stabilizing": false,
-    "label": "early_stabilizing",
-    "streak": 1,
+    "score_0_100": 85,
+    "is_stabilizing": true,
+    "label": "stabilizing",
+    "streak": 2,
     "reasons": [
       "shock_falling",
-      "drawdown_stabilizing"
+      "drawdown_stabilizing",
+      "range_contracting"
     ],
     "missing": [
-      "range_contracting",
       "credit_stress_cooling"
     ]
   },
@@ -22,9 +22,9 @@
   "confidence": "High",
   "regime_description": "Breakdown / stress regime driven by deep drawdown.",
   "top_drivers": [
-    "Trend/extension score is 44/100 (distance vs 200DMA: -33.91%)",
-    "Vol/shock score is 48/100 (20D realized vol percentile: 90th)",
-    "Risk appetite score is 46/100 (HY spread level: 3.58)"
+    "Trend/extension score is 52/100 (distance vs 200DMA: -32.66%)",
+    "Vol/shock score is 69/100 (20D realized vol percentile: 88th)",
+    "Risk appetite score is 23/100 (HY spread level: 3.55)"
   ],
   "triggers": [
     "deep_drawdown"
@@ -40,45 +40,45 @@
     ]
   },
   "now_cards": {
-    "event_risk_1_5d": 48,
-    "fragility_1_3m": 45,
-    "liquidity_regime": "Mixed"
+    "event_risk_1_5d": 69,
+    "fragility_1_3m": 48,
+    "liquidity_regime": "Risk-on"
   },
   "pillars": [
     {
       "name": "Trend / Extension",
-      "score": 44,
+      "score": 52,
       "metrics": [
-        "Distance vs 200DMA: -33.91%",
-        "20D momentum: -2.70%",
-        "63D drawdown: -34.88%"
+        "Distance vs 200DMA: -32.66%",
+        "20D momentum: +3.23%",
+        "63D drawdown: -30.97%"
       ]
     },
     {
       "name": "Vol / Shock",
-      "score": 48,
+      "score": 69,
       "metrics": [
-        "Realized vol (20D): 51.06%",
-        "1D drop percentile: 5th",
+        "Realized vol (20D): 47.85%",
+        "1D drop percentile: 50th",
         "Whipsaw flag: quiet"
       ]
     },
     {
       "name": "Macro (headwinds)",
-      "score": 42,
+      "score": 48,
       "metrics": [
         "DFII10: 2.86",
         "DFII10 1M change: +0.09",
-        "T10YIE 1M change: +0.01"
+        "T10YIE 1M change: +0.04"
       ]
     },
     {
       "name": "Risk appetite",
-      "score": 46,
+      "score": 23,
       "metrics": [
-        "HY spread level: 3.58",
-        "HY spread 1M change: -0.18",
-        "Regime: Mixed"
+        "HY spread level: 3.55",
+        "HY spread 1M change: -0.08",
+        "Regime: Risk-on"
       ]
     }
   ],
@@ -86,30 +86,30 @@
     {
       "name": "Distance above 200DMA",
       "state": "Quiet",
-      "last": "-33.91%",
-      "percentile": "1st",
-      "sparkline": "\u2581\u2584\u2583\u2587\u2584\u2583\u2583"
+      "last": "-32.66%",
+      "percentile": "2nd",
+      "sparkline": "\u2582\u2587\u2584\u2582\u2581\u2583\u2585"
     },
     {
       "name": "20D momentum",
       "state": "Quiet",
-      "last": "-2.70%",
-      "percentile": "33rd",
-      "sparkline": "\u2581\u2582\u2582\u2584\u2585\u2587\u2585"
+      "last": "+3.23%",
+      "percentile": "60th",
+      "sparkline": "\u2581\u2584\u2584\u2586\u2583\u2586\u2587"
     },
     {
       "name": "20D realized volatility",
       "state": "Triggered",
-      "last": "+51.06%",
-      "percentile": "90th",
-      "sparkline": "\u2587\u2586\u2586\u2586\u2585\u2582\u2581"
+      "last": "+47.85%",
+      "percentile": "88th",
+      "sparkline": "\u2587\u2586\u2586\u2584\u2582\u2581\u2581"
     },
     {
       "name": "1D down move severity",
       "state": "Quiet",
-      "last": "0.11%",
-      "percentile": "5th",
-      "sparkline": "\u2587\u2581\u2582\u2581\u2583\u2583\u2581"
+      "last": "0.00%",
+      "percentile": "50th",
+      "sparkline": "\u2583\u2581\u2587\u2585\u2584\u2581\u2581"
     },
     {
       "name": "DFII10 1M change",
@@ -121,16 +121,16 @@
     {
       "name": "T10YIE 1M change",
       "state": "Quiet",
-      "last": "+0.01",
-      "percentile": "51st",
-      "sparkline": "\u2581\u2581\u2582\u2584\u2585\u2586\u2587"
+      "last": "+0.04",
+      "percentile": "62nd",
+      "sparkline": "\u2581\u2582\u2584\u2585\u2585\u2586\u2587"
     },
     {
       "name": "HY spread level",
       "state": "Quiet",
-      "last": "+3.58",
-      "percentile": "46th",
-      "sparkline": "\u2585\u2587\u2586\u2583\u2582\u2581\u2581"
+      "last": "+3.55",
+      "percentile": "23rd",
+      "sparkline": "\u2587\u2586\u2583\u2582\u2581\u2581\u2581"
     }
   ],
   "rules": [
