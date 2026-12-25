@@ -1,14 +1,14 @@
 {
   "title": "Silver Risk Monitor (SLV)",
   "subtitle": "Outcome first: regime, drivers, and what changes next.",
-  "as_of": "2026-12-24",
-  "data_dates": "SLV through 2026-12-24 \u00b7 FRED through 2026-12-23",
+  "as_of": "2026-12-25",
+  "data_dates": "SLV through 2026-12-24 \u00b7 FRED through 2026-12-24",
   "regime": "RED",
   "stability": {
     "score_0_100": 85,
     "is_stabilizing": true,
-    "label": "stabilizing",
-    "streak": 2,
+    "label": "stabilized",
+    "streak": 3,
     "reasons": [
       "shock_falling",
       "drawdown_stabilizing",
@@ -69,7 +69,7 @@
       "metrics": [
         "DFII10: 2.86",
         "DFII10 1M change: +0.09",
-        "T10YIE 1M change: +0.04"
+        "T10YIE 1M change: +0.05"
       ]
     },
     {
@@ -121,9 +121,9 @@
     {
       "name": "T10YIE 1M change",
       "state": "Quiet",
-      "last": "+0.04",
-      "percentile": "62nd",
-      "sparkline": "\u2581\u2582\u2584\u2585\u2585\u2586\u2587"
+      "last": "+0.05",
+      "percentile": "64th",
+      "sparkline": "\u2581\u2584\u2584\u2585\u2586\u2587\u2587"
     },
     {
       "name": "HY spread level",
