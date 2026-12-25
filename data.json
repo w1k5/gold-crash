@@ -1,15 +1,15 @@
 {
   "metrics": {
     "flows": {
-      "holdings_change_21d_pct": 0.00545912925433929,
-      "holdings_change_21d_pct_pctile_5y": 57,
+      "holdings_change_21d_pct": 0.009364262004653037,
+      "holdings_change_21d_pct_pctile_5y": 65,
       "holdings_change_21d_pct_pctile_5y_explain": null,
-      "holdings_change_5d_pct": 0.007961195248556536,
-      "holdings_change_5d_pct_pctile_5y": 85,
+      "holdings_change_5d_pct": 0.01167850452700595,
+      "holdings_change_5d_pct_pctile_5y": 91,
       "holdings_change_5d_pct_pctile_5y_explain": null,
       "holdings_today_tonnes": 1036.93
     },
-    "gld_price": 332.6000061035156,
+    "gld_price": 332.44000244140625,
     "horizons": {
       "1Y": {
         "available": true,
@@ -17,7 +17,7 @@
         "max_drawdown": -0.34892115529127365,
         "max_drawdown_pctile_5y": 2,
         "max_drawdown_pctile_5y_explain": null,
-        "ret": -0.19591917047435495,
+        "ret": -0.19630598910031727,
         "ret_pctile_5y": 0,
         "ret_pctile_5y_explain": null
       },
@@ -27,7 +27,7 @@
         "max_drawdown": -0.16046074577383737,
         "max_drawdown_pctile_5y": 10,
         "max_drawdown_pctile_5y_explain": null,
-        "ret": -0.15457155891445526,
+        "ret": -0.1549782686082097,
         "ret_pctile_5y": 2,
         "ret_pctile_5y_explain": null
       },
@@ -37,8 +37,8 @@
         "max_drawdown": -0.34892115529127365,
         "max_drawdown_pctile_5y": 5,
         "max_drawdown_pctile_5y_explain": null,
-        "ret": 0.7585787422233666,
-        "ret_pctile_5y": 20,
+        "ret": 0.757732743926013,
+        "ret_pctile_5y": 19,
         "ret_pctile_5y_explain": null
       },
       "5Y": {
@@ -47,7 +47,7 @@
         "max_drawdown": -0.34892115529127365,
         "max_drawdown_pctile_5y": 2,
         "max_drawdown_pctile_5y_explain": null,
-        "ret": 0.9778782044499837,
+        "ret": 0.9769267079072574,
         "ret_pctile_5y": 76,
         "ret_pctile_5y_explain": null
       },
@@ -57,14 +57,14 @@
         "max_drawdown": -0.245754223391206,
         "max_drawdown_pctile_5y": 6,
         "max_drawdown_pctile_5y_explain": null,
-        "ret": -0.10981451768619543,
+        "ret": -0.11024275861978837,
         "ret_pctile_5y": 13,
         "ret_pctile_5y_explain": null
       }
     },
-    "ma_200": 390.58164978027344,
+    "ma_200": 390.5808497619629,
     "macro": {
-      "breakeven_10y_change_1m_bp": 4.0,
+      "breakeven_10y_change_1m_bp": 5.0,
       "breakeven_10y_today": 2.17,
       "corr_gld_ret_vs_real_yield_chg_20d": 0.023513621969004462,
       "corr_gld_ret_vs_real_yield_chg_20d_pctile_5y": 86,
@@ -74,14 +74,14 @@
           "cuts_priced=False",
           "dgs2_1m_bp=22.00",
           "dgs10_1m_bp=10.00",
-          "be10_1m_bp=4.00",
+          "be10_1m_bp=5.00",
           "real10_1m_bp=9.00",
-          "disinflation_ratio=0.40"
+          "disinflation_ratio=0.50"
         ],
         "inputs": {
-          "breakeven_10y_change_1m_bp": 4.0,
+          "breakeven_10y_change_1m_bp": 5.0,
           "breakeven_10y_today": 2.17,
-          "disinflation_ratio": 0.4,
+          "disinflation_ratio": 0.5,
           "nominal_10y_change_1m_bp": 10.0,
           "nominal_10y_today": 5.02,
           "nominal_2y_change_1m_bp": 22.0,
@@ -105,7 +105,7 @@
       "real_yield_change_3m_bp_pctile_5y_explain": null,
       "real_yield_today": 2.86
     },
-    "pct_above_200dma": -0.1484494822257424,
+    "pct_above_200dma": -0.14885739368939932,
     "pct_above_200dma_pctile_5y": 1,
     "pct_above_200dma_pctile_5y_explain": null
   },
@@ -121,9 +121,9 @@
       "price_crack": false
     },
     "persistence": {
-      "red_enter_streak": 36,
+      "red_enter_streak": 37,
       "red_exit_streak": 0,
-      "stability_streak": 11
+      "stability_streak": 12
     },
     "primary_horizon": "3M",
     "reasons": [
@@ -146,13 +146,13 @@
         "macro_followthrough_cooling"
       ],
       "score_0_100": 90,
-      "streak": 11
+      "streak": 12
     },
     "state": "RED",
     "transitions": {
       "deescalate_to_blue": [
         {
-          "current": 0.021969561002615556,
+          "current": 0.021477922790577125,
           "distance": 0.0,
           "fired": true,
           "note": null,
@@ -170,7 +170,7 @@
           "unit": "fraction"
         },
         {
-          "current": 0.00545912925433929,
+          "current": 0.009364262004653037,
           "distance": 0.0,
           "fired": true,
           "note": "Flow divergence only evaluated when 3M return > 0 and 1M return > 0.",
@@ -190,7 +190,7 @@
       ],
       "escalate_to_red_composite": [
         {
-          "current": -0.15457155891445526,
+          "current": -0.1549782686082097,
           "distance": 0.0,
           "fired": true,
           "note": null,
@@ -199,8 +199,8 @@
           "unit": "fraction"
         },
         {
-          "current": 0.00545912925433929,
-          "distance": -0.02545912925433929,
+          "current": 0.009364262004653037,
+          "distance": -0.029364262004653037,
           "fired": false,
           "note": null,
           "threshold": "\u2264 -2%",
@@ -208,8 +208,8 @@
           "unit": "fraction"
         },
         {
-          "current": 0.007961195248556536,
-          "distance": -0.017961195248556536,
+          "current": 0.01167850452700595,
+          "distance": -0.02167850452700595,
           "fired": false,
           "note": null,
           "threshold": "\u2264 -1%",
@@ -237,7 +237,7 @@
       ],
       "escalate_to_red_primary": [
         {
-          "current": -0.15457155891445526,
+          "current": -0.1549782686082097,
           "distance": 0.0,
           "fired": true,
           "note": null,
@@ -291,7 +291,7 @@
           "unit": "pctile"
         },
         {
-          "current": 57.0,
+          "current": 65.0,
           "distance": 0.0,
           "fired": true,
           "note": null,
@@ -320,5 +320,5 @@
     "gld_prices": "https://query1.finance.yahoo.com/v8/finance/chart/GLD?interval=1d&range=10y",
     "t10yie": "https://fred.stlouisfed.org/series/T10YIE"
   },
-  "updated_at": "2026-12-24T13:25:46.726780-05:00"
+  "updated_at": "2026-12-25T13:27:12.117476-05:00"
 }
