@@ -1,5 +1,5 @@
 {
-  "asof_utc": "2026-12-24T21:49:52.963418+00:00",
+  "asof_utc": "2026-12-25T21:49:12.322300+00:00",
   "rule_version": 2,
   "last_confirmed_dislocation_session": null,
   "persistence_applied": false,
@@ -27,8 +27,8 @@
       "triggered": false,
       "details": {
         "spy_1d_return_pct": 0.7883527596667994,
-        "spy_intraday_range_pct": 0.564688378756866,
-        "spy_range_z": -0.7641940737776056,
+        "spy_intraday_range_pct": 0.5673846348692044,
+        "spy_range_z": -0.7599380281660474,
         "score_0_1": 0.0,
         "counted_toward_threshold": true,
         "severity_0_100": 0.0
@@ -38,8 +38,8 @@
       "name": "liquidity_degraded_proxy",
       "triggered": false,
       "details": {
-        "spy_dollar_volume_z": -1.3907111037153788,
-        "spy_range_z": -0.7641940737776056,
+        "spy_dollar_volume_z": -1.3760079525466078,
+        "spy_range_z": -0.7599380281660474,
         "volume_interpretation": "High dollar volume contributes to stress only when paired with elevated range.",
         "score_0_1": 0.0,
         "counted_toward_threshold": true,
@@ -205,12 +205,12 @@
       "name": "yen_strengthening_fast",
       "triggered": false,
       "details": {
-        "usdjpy": 161.9149932861328,
-        "usdjpy_5d_change_pct": -0.14123489627451136,
-        "usdjpy_20d_change_pct": 1.6658085341992424,
-        "usdjpy_5d_change_z": -0.17859779029572817,
-        "score_0_1": 0.07061744813725568,
-        "margin": -1.8587651037254886,
+        "usdjpy": 161.8090057373047,
+        "usdjpy_5d_change_pct": -0.20660120687703287,
+        "usdjpy_20d_change_pct": 1.5992593553525003,
+        "usdjpy_5d_change_z": -0.2291688316485035,
+        "score_0_1": 0.10330060343851644,
+        "margin": -1.7933987931229671,
         "margin_unit": "% (5D)",
         "source_inputs": {
           "usdjpy": {
@@ -226,23 +226,23 @@
         },
         "eligible": true,
         "counted_toward_threshold": true,
-        "severity_0_100": 7.061744813725568
+        "severity_0_100": 10.330060343851644
       }
     },
     {
       "name": "jgb_price_drop_fast",
       "triggered": false,
       "details": {
-        "jgb_etf_close": 2019.0,
-        "jgb_etf_5d_return_pct": -0.6397637795275579,
-        "jgb_etf_20d_return_pct": 0.049554013875119374,
-        "jgb_etf_5d_return_z": -0.6874661721859262,
+        "jgb_etf_close": 2007.0,
+        "jgb_etf_5d_return_pct": -0.5450941526263575,
+        "jgb_etf_20d_return_pct": -0.6435643564356441,
+        "jgb_etf_5d_return_z": -0.5608725566391557,
         "trigger_reason": "5d",
-        "score_0_1": 0.6397637795275579,
-        "margin": -0.3602362204724421,
+        "score_0_1": 0.5450941526263575,
+        "margin": -0.4549058473736425,
         "margin_unit": "% (5D)",
         "counted_toward_threshold": true,
-        "severity_0_100": 63.97637795275579
+        "severity_0_100": 54.509415262635756
       }
     },
     {
@@ -289,10 +289,10 @@
         "yen_strengthening_fast": false,
         "jgb_price_drop_fast": false,
         "us_jp_spread_compression": false,
-        "score_0_1": 0.07061744813725568,
+        "score_0_1": 0.10330060343851644,
         "eligible": true,
         "counted_toward_threshold": false,
-        "severity_0_100": 7.061744813725568
+        "severity_0_100": 10.330060343851644
       }
     },
     {
@@ -349,8 +349,8 @@
             "eligible": true
           },
           "gld_holdings": {
-            "source_date": "2026-12-23",
-            "stale_days": 1,
+            "source_date": "2026-12-24",
+            "stale_days": 0,
             "lag_tolerance_bdays": 1,
             "cadence": "daily",
             "available": true,
@@ -383,7 +383,7 @@
     "crash_risk_score_1_5d": 8.35228187635375,
     "fragility_score_1_3m": 50.58926100942898,
     "liquidity_regime_label": "Normal",
-    "confidence_score": 50.0,
+    "confidence_score": 55.0,
     "confidence_penalties": {
       "vix": 0,
       "hy_oas": 5,
@@ -395,7 +395,7 @@
       "usdjpy": 0,
       "jgb10": 15,
       "cftc_gold": 0,
-      "gld_holdings": 5
+      "gld_holdings": 0
     },
     "confidence_notes": "Input-freshness score, not a probability. Daily observation lags reduce confidence; weekly/monthly series use cadence tolerances.",
     "pillar_scores": {
@@ -413,7 +413,7 @@
       },
       {
         "name": "jgb_price_drop_fast",
-        "severity_0_100": 63.97637795275579
+        "severity_0_100": 54.509415262635756
       },
       {
         "name": "credit_stress_proxy",
@@ -523,8 +523,8 @@
         "eligible": true
       },
       "gld_holdings": {
-        "source_date": "2026-12-23",
-        "stale_days": 1,
+        "source_date": "2026-12-24",
+        "stale_days": 0,
         "lag_tolerance_bdays": 1,
         "cadence": "daily",
         "available": true,
