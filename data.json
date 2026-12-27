@@ -121,9 +121,9 @@
       "price_crack": false
     },
     "persistence": {
-      "red_enter_streak": 38,
+      "red_enter_streak": 39,
       "red_exit_streak": 0,
-      "stability_streak": 13
+      "stability_streak": 14
     },
     "primary_horizon": "3M",
     "reasons": [
@@ -146,7 +146,7 @@
         "macro_followthrough_cooling"
       ],
       "score_0_100": 90,
-      "streak": 13
+      "streak": 14
     },
     "state": "RED",
     "transitions": {
@@ -320,5 +320,5 @@
     "gld_prices": "https://query1.finance.yahoo.com/v8/finance/chart/GLD?interval=1d&range=10y",
     "t10yie": "https://fred.stlouisfed.org/series/T10YIE"
   },
-  "updated_at": "2026-12-26T12:27:47.977600-05:00"
+  "updated_at": "2026-12-27T12:51:53.218448-05:00"
 }
