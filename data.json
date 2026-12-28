@@ -9,7 +9,7 @@
       "holdings_change_5d_pct_pctile_5y_explain": null,
       "holdings_today_tonnes": 1036.93
     },
-    "gld_price": 332.44000244140625,
+    "gld_price": 329.0199890136719,
     "horizons": {
       "1Y": {
         "available": true,
@@ -17,7 +17,7 @@
         "max_drawdown": -0.34892115529127365,
         "max_drawdown_pctile_5y": 2,
         "max_drawdown_pctile_5y_explain": null,
-        "ret": -0.19630598910031727,
+        "ret": -0.20127207325582028,
         "ret_pctile_5y": 0,
         "ret_pctile_5y_explain": null
       },
@@ -27,8 +27,8 @@
         "max_drawdown": -0.16046074577383737,
         "max_drawdown_pctile_5y": 10,
         "max_drawdown_pctile_5y_explain": null,
-        "ret": -0.1549782686082097,
-        "ret_pctile_5y": 2,
+        "ret": -0.1293694640911126,
+        "ret_pctile_5y": 5,
         "ret_pctile_5y_explain": null
       },
       "3Y": {
@@ -37,8 +37,8 @@
         "max_drawdown": -0.34892115529127365,
         "max_drawdown_pctile_5y": 5,
         "max_drawdown_pctile_5y_explain": null,
-        "ret": 0.757732743926013,
-        "ret_pctile_5y": 19,
+        "ret": 0.7491758550640604,
+        "ret_pctile_5y": 18,
         "ret_pctile_5y_explain": null
       },
       "5Y": {
@@ -47,8 +47,8 @@
         "max_drawdown": -0.34892115529127365,
         "max_drawdown_pctile_5y": 2,
         "max_drawdown_pctile_5y_explain": null,
-        "ret": 0.9769267079072574,
-        "ret_pctile_5y": 76,
+        "ret": 0.960786549641396,
+        "ret_pctile_5y": 75,
         "ret_pctile_5y_explain": null
       },
       "6M": {
@@ -57,55 +57,55 @@
         "max_drawdown": -0.245754223391206,
         "max_drawdown_pctile_5y": 6,
         "max_drawdown_pctile_5y_explain": null,
-        "ret": -0.11024275861978837,
+        "ret": -0.10733083455370242,
         "ret_pctile_5y": 13,
         "ret_pctile_5y_explain": null
       }
     },
-    "ma_200": 390.5808497619629,
+    "ma_200": 389.8915496826172,
     "macro": {
       "breakeven_10y_change_1m_bp": 5.0,
       "breakeven_10y_today": 2.17,
-      "corr_gld_ret_vs_real_yield_chg_20d": 0.023513621969004462,
-      "corr_gld_ret_vs_real_yield_chg_20d_pctile_5y": 86,
+      "corr_gld_ret_vs_real_yield_chg_20d": 0.0483539539652521,
+      "corr_gld_ret_vs_real_yield_chg_20d_pctile_5y": 88,
       "corr_gld_ret_vs_real_yield_chg_20d_pctile_5y_explain": null,
       "cut_style_classifier": {
         "explain": [
           "cuts_priced=False",
           "dgs2_1m_bp=22.00",
-          "dgs10_1m_bp=10.00",
+          "dgs10_1m_bp=13.00",
           "be10_1m_bp=5.00",
-          "real10_1m_bp=9.00",
-          "disinflation_ratio=0.50"
+          "real10_1m_bp=8.00",
+          "disinflation_ratio=0.38"
         ],
         "inputs": {
           "breakeven_10y_change_1m_bp": 5.0,
           "breakeven_10y_today": 2.17,
-          "disinflation_ratio": 0.5,
-          "nominal_10y_change_1m_bp": 10.0,
-          "nominal_10y_today": 5.02,
+          "disinflation_ratio": 0.38461538461538464,
+          "nominal_10y_change_1m_bp": 13.0,
+          "nominal_10y_today": 5.04,
           "nominal_2y_change_1m_bp": 22.0,
-          "nominal_2y_change_3m_bp": 9.0,
+          "nominal_2y_change_3m_bp": 0.0,
           "nominal_2y_today": 4.85,
-          "real_10y_change_1m_bp": 9.0
+          "real_10y_change_1m_bp": 8.0
         },
         "label": "NO_CUTS_PRICED",
         "score": 0
       },
-      "nominal_10y_change_1m_bp": 10.0,
-      "nominal_10y_today": 5.02,
+      "nominal_10y_change_1m_bp": 13.0,
+      "nominal_10y_today": 5.04,
       "nominal_2y_change_1m_bp": 22.0,
-      "nominal_2y_change_3m_bp": 9.0,
+      "nominal_2y_change_3m_bp": 0.0,
       "nominal_2y_today": 4.85,
-      "real_yield_change_1m_bp": 9.0,
-      "real_yield_change_1m_bp_pctile_5y": 58,
+      "real_yield_change_1m_bp": 8.0,
+      "real_yield_change_1m_bp_pctile_5y": 56,
       "real_yield_change_1m_bp_pctile_5y_explain": null,
-      "real_yield_change_3m_bp": 24.0,
-      "real_yield_change_3m_bp_pctile_5y": 58,
+      "real_yield_change_3m_bp": 11.0,
+      "real_yield_change_3m_bp_pctile_5y": 43,
       "real_yield_change_3m_bp_pctile_5y_explain": null,
-      "real_yield_today": 2.86
+      "real_yield_today": 2.87
     },
-    "pct_above_200dma": -0.14885739368939932,
+    "pct_above_200dma": -0.15612433949516596,
     "pct_above_200dma_pctile_5y": 1,
     "pct_above_200dma_pctile_5y_explain": null
   },
@@ -121,13 +121,13 @@
       "price_crack": false
     },
     "persistence": {
-      "red_enter_streak": 39,
-      "red_exit_streak": 0,
-      "stability_streak": 14
+      "red_enter_streak": 0,
+      "red_exit_streak": 1,
+      "stability_streak": 15
     },
     "primary_horizon": "3M",
     "reasons": [
-      "primary_3m_return"
+      "red_persistence_cooldown"
     ],
     "stability": {
       "is_stabilizing": true,
@@ -146,13 +146,13 @@
         "macro_followthrough_cooling"
       ],
       "score_0_100": 90,
-      "streak": 14
+      "streak": 15
     },
     "state": "RED",
     "transitions": {
       "deescalate_to_blue": [
         {
-          "current": 0.021477922790577125,
+          "current": 0.00479455412464003,
           "distance": 0.0,
           "fired": true,
           "note": null,
@@ -179,7 +179,7 @@
           "unit": "fraction"
         },
         {
-          "current": 9.0,
+          "current": 8.0,
           "distance": 0.0,
           "fired": true,
           "note": null,
@@ -190,7 +190,7 @@
       ],
       "escalate_to_red_composite": [
         {
-          "current": -0.1549782686082097,
+          "current": -0.1293694640911126,
           "distance": 0.0,
           "fired": true,
           "note": null,
@@ -217,8 +217,8 @@
           "unit": "fraction"
         },
         {
-          "current": 9.0,
-          "distance": 16.0,
+          "current": 8.0,
+          "distance": 17.0,
           "fired": false,
           "note": null,
           "threshold": "\u2265 +25 bp",
@@ -226,10 +226,10 @@
           "unit": "bp"
         },
         {
-          "current": 9.0,
-          "distance": 1.0,
+          "current": 8.0,
+          "distance": 2.0,
           "fired": false,
-          "note": "20D corr: 0.02",
+          "note": "20D corr: 0.05",
           "threshold": "Corr \u2264 -0.40 & 1M real yield \u2265 +10 bp",
           "trigger": "RED composite: macro follow-through",
           "unit": "bp"
@@ -237,9 +237,9 @@
       ],
       "escalate_to_red_primary": [
         {
-          "current": -0.1549782686082097,
-          "distance": 0.0,
-          "fired": true,
+          "current": -0.1293694640911126,
+          "distance": -0.0206305359088874,
+          "fired": false,
           "note": null,
           "threshold": "\u2264 -15%",
           "trigger": "RED primary: 3M return",
@@ -255,8 +255,8 @@
           "unit": "fraction"
         },
         {
-          "current": 9.0,
-          "distance": 41.0,
+          "current": 8.0,
+          "distance": 42.0,
           "fired": false,
           "note": null,
           "threshold": "\u2265 +50 bp",
@@ -273,7 +273,7 @@
       },
       "normalize_to_green": [
         {
-          "current": 2.0,
+          "current": 5.0,
           "distance": 0.0,
           "fired": true,
           "note": null,
@@ -300,7 +300,7 @@
           "unit": "pctile"
         },
         {
-          "current": 58.0,
+          "current": 56.0,
           "distance": 0.0,
           "fired": true,
           "note": null,
@@ -320,5 +320,5 @@
     "gld_prices": "https://query1.finance.yahoo.com/v8/finance/chart/GLD?interval=1d&range=10y",
     "t10yie": "https://fred.stlouisfed.org/series/T10YIE"
   },
-  "updated_at": "2026-12-27T12:51:53.218448-05:00"
+  "updated_at": "2026-12-28T17:05:43.522472-05:00"
 }
