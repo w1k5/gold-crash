@@ -1,14 +1,14 @@
 {
   "title": "Silver Risk Monitor (SLV)",
   "subtitle": "Outcome first: regime, drivers, and what changes next.",
-  "as_of": "2026-12-27",
-  "data_dates": "SLV through 2026-12-24 \u00b7 FRED through 2026-12-24",
+  "as_of": "2026-12-29",
+  "data_dates": "SLV through 2026-12-24 \u00b7 FRED through 2026-12-28",
   "regime": "RED",
   "stability": {
     "score_0_100": 85,
     "is_stabilizing": true,
     "label": "stabilized",
-    "streak": 5,
+    "streak": 6,
     "reasons": [
       "shock_falling",
       "drawdown_stabilizing",
@@ -24,7 +24,7 @@
   "top_drivers": [
     "Trend/extension score is 52/100 (distance vs 200DMA: -32.66%)",
     "Vol/shock score is 69/100 (20D realized vol percentile: 88th)",
-    "Risk appetite score is 23/100 (HY spread level: 3.55)"
+    "Risk appetite score is 15/100 (HY spread level: 3.53)"
   ],
   "triggers": [
     "deep_drawdown"
@@ -41,7 +41,7 @@
   },
   "now_cards": {
     "event_risk_1_5d": 69,
-    "fragility_1_3m": 48,
+    "fragility_1_3m": 46,
     "liquidity_regime": "Risk-on"
   },
   "pillars": [
@@ -67,17 +67,17 @@
       "name": "Macro (headwinds)",
       "score": 48,
       "metrics": [
-        "DFII10: 2.86",
-        "DFII10 1M change: +0.09",
+        "DFII10: 2.87",
+        "DFII10 1M change: +0.08",
         "T10YIE 1M change: +0.05"
       ]
     },
     {
       "name": "Risk appetite",
-      "score": 23,
+      "score": 15,
       "metrics": [
-        "HY spread level: 3.55",
-        "HY spread 1M change: -0.08",
+        "HY spread level: 3.53",
+        "HY spread 1M change: -0.19",
         "Regime: Risk-on"
       ]
     }
@@ -114,23 +114,23 @@
     {
       "name": "DFII10 1M change",
       "state": "Watch",
-      "last": "+0.09",
-      "percentile": "67th",
-      "sparkline": "\u2581\u2581\u2583\u2586\u2585\u2587\u2586"
+      "last": "+0.08",
+      "percentile": "66th",
+      "sparkline": "\u2581\u2585\u2583\u2587\u2585\u2585\u2587"
     },
     {
       "name": "T10YIE 1M change",
       "state": "Quiet",
       "last": "+0.05",
       "percentile": "63rd",
-      "sparkline": "\u2581\u2584\u2584\u2585\u2586\u2587\u2587"
+      "sparkline": "\u2581\u2582\u2584\u2585\u2587\u2587\u2587"
     },
     {
       "name": "HY spread level",
       "state": "Quiet",
-      "last": "+3.55",
-      "percentile": "23rd",
-      "sparkline": "\u2587\u2586\u2583\u2582\u2581\u2581\u2581"
+      "last": "+3.53",
+      "percentile": "15th",
+      "sparkline": "\u2587\u2584\u2583\u2581\u2581\u2581\u2581"
     }
   ],
   "rules": [
