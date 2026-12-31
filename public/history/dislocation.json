@@ -208,5 +208,5 @@
 {"count": 0, "scores": {"confidence_score": 15.0, "crash_risk_score_1_5d": 0.8915950028727249, "fragility_score_1_3m": 37.96159942733221}, "state": "data_stale", "updated_at": "2026-12-28"},
 {"count": 0, "scores": {"confidence_score": 40.0, "crash_risk_score_1_5d": 3.179304201969781, "fragility_score_1_3m": 14.723466104749477}, "state": "normal", "updated_at": "2026-12-29"},
 {"count": 0, "scores": {"confidence_score": 35.0, "crash_risk_score_1_5d": 8.874096657092004, "fragility_score_1_3m": 7.498682962570015}, "state": "normal", "updated_at": "2026-12-30"},
-{"count": 0, "scores": {"confidence_score": 25.0, "crash_risk_score_1_5d": 1.6329704510108858, "fragility_score_1_3m": 17.989679538608794}, "state": "data_stale", "updated_at": "2026-12-31"}
+{"count": 0, "scores": {"confidence_score": 30.0, "crash_risk_score_1_5d": 5.226607918208892, "fragility_score_1_3m": 20.931241770157992}, "state": "normal", "updated_at": "2026-12-31"}
 ]
