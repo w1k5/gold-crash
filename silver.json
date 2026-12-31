@@ -2,7 +2,7 @@
   "title": "Silver Risk Monitor (SLV)",
   "subtitle": "Outcome first: regime, drivers, and what changes next.",
   "as_of": "2026-12-31",
-  "data_dates": "SLV through 2026-12-31 \u00b7 FRED through 2026-12-30",
+  "data_dates": "SLV through 2026-12-31 \u00b7 FRED through 2026-12-31",
   "regime": "RED",
   "stability": {
     "score_0_100": 85,
@@ -19,12 +19,10 @@
     ]
   },
   "action_bias": "Defensive",
-  "confidence": "Partial",
+  "confidence": "Within tolerance",
   "quality": {
-    "label": "Partial",
-    "issues": [
-      "DFII10"
-    ],
+    "label": "Within tolerance",
+    "issues": [],
     "inputs": {
       "SLV": {
         "source_date": "2026-12-31",
@@ -36,15 +34,6 @@
         "status": "current"
       },
       "DFII10": {
-        "source_date": "2026-12-29",
-        "stale_days": 2,
-        "cadence": "daily",
-        "lag_tolerance_bdays": 1,
-        "available": true,
-        "eligible": false,
-        "status": "stale"
-      },
-      "T10YIE": {
         "source_date": "2026-12-30",
         "stale_days": 1,
         "cadence": "daily",
@@ -52,6 +41,15 @@
         "available": true,
         "eligible": true,
         "status": "delayed"
+      },
+      "T10YIE": {
+        "source_date": "2026-12-31",
+        "stale_days": 0,
+        "cadence": "daily",
+        "lag_tolerance_bdays": 1,
+        "available": true,
+        "eligible": true,
+        "status": "current"
       },
       "BAMLH0A0HYM2": {
         "source_date": "2026-12-30",
@@ -68,8 +66,8 @@
   "session_baseline": 0,
   "regime_description": "Breakdown / stress regime driven by deep drawdown.",
   "top_drivers": [
-    "Trend/extension score is 39/100 (distance vs 200DMA: -31.90%)",
-    "Vol/shock score is 68/100 (20D realized vol percentile: 87th)",
+    "Trend/extension score is 39/100 (distance vs 200DMA: -32.27%)",
+    "Vol/shock score is 68/100 (20D realized vol percentile: 86th)",
     "Risk appetite score is 49/100 (HY spread level: 3.56)"
   ],
   "triggers": [
@@ -95,16 +93,16 @@
       "name": "Trend / Extension",
       "score": 39,
       "metrics": [
-        "Distance vs 200DMA: -31.90%",
-        "20D momentum: -5.00%",
-        "63D drawdown: -31.04%"
+        "Distance vs 200DMA: -32.27%",
+        "20D momentum: -5.52%",
+        "63D drawdown: -31.42%"
       ]
     },
     {
       "name": "Vol / Shock",
       "score": 68,
       "metrics": [
-        "Realized vol (20D): 45.45%",
+        "Realized vol (20D): 44.66%",
         "1D drop percentile: 50th",
         "Whipsaw flag: quiet"
       ]
@@ -113,9 +111,9 @@
       "name": "Macro (headwinds)",
       "score": 40,
       "metrics": [
-        "DFII10: 2.89",
-        "DFII10 1M change: +0.10",
-        "T10YIE 1M change: +0.01"
+        "DFII10: 2.90",
+        "DFII10 1M change: +0.12",
+        "T10YIE 1M change: +0.02"
       ]
     },
     {
@@ -132,22 +130,22 @@
     {
       "name": "Distance above 200DMA",
       "state": "Quiet",
-      "last": "-31.90%",
+      "last": "-32.27%",
       "percentile": "2nd",
-      "sparkline": "\u2582\u2583\u2585\u2584\u2582\u2581\u2587"
+      "sparkline": "\u2582\u2584\u2586\u2584\u2582\u2581\u2587"
     },
     {
       "name": "20D momentum",
       "state": "Quiet",
-      "last": "-5.00%",
-      "percentile": "24th",
-      "sparkline": "\u2582\u2586\u2587\u2582\u2582\u2581\u2582"
+      "last": "-5.52%",
+      "percentile": "22nd",
+      "sparkline": "\u2582\u2586\u2587\u2582\u2582\u2581\u2581"
     },
     {
       "name": "20D realized volatility",
       "state": "Triggered",
-      "last": "+45.45%",
-      "percentile": "87th",
+      "last": "+44.66%",
+      "percentile": "86th",
       "sparkline": "\u2587\u2584\u2584\u2581\u2581\u2581\u2582"
     },
     {
@@ -160,16 +158,16 @@
     {
       "name": "DFII10 1M change",
       "state": "Watch",
-      "last": "+0.10",
-      "percentile": "70th",
-      "sparkline": "\u2581\u2584\u2583\u2583\u2584\u2584\u2587"
+      "last": "+0.12",
+      "percentile": "73rd",
+      "sparkline": "\u2582\u2581\u2581\u2582\u2582\u2585\u2587"
     },
     {
       "name": "T10YIE 1M change",
       "state": "Quiet",
-      "last": "+0.01",
-      "percentile": "51st",
-      "sparkline": "\u2581\u2583\u2584\u2584\u2584\u2587\u2583"
+      "last": "+0.02",
+      "percentile": "54th",
+      "sparkline": "\u2581\u2582\u2582\u2582\u2584\u2581\u2587"
     },
     {
       "name": "HY spread level",
