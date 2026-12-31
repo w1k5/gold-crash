@@ -70,7 +70,7 @@
       }
     }
   },
-  "updated_at": "2026-12-31T14:22:24.441692-05:00",
+  "updated_at": "2026-12-31T14:37:27.872609-05:00",
   "sources": {
     "gld_prices": "https://query1.finance.yahoo.com/v8/finance/chart/GLD?interval=1d&range=10y",
     "gld_holdings": "https://www.spdrgoldshares.com/assets/dynamic/GLD/GLD_US_archive_EN.csv",
@@ -122,9 +122,9 @@
         {
           "trigger": "Trend crack clears (1M return)",
           "threshold": "1M return > 0%",
-          "current": -0.009391387437560898,
+          "current": -0.009240193336456903,
           "fired": false,
-          "distance": 0.009391387437560898,
+          "distance": 0.009240193336456903,
           "unit": "fraction",
           "note": null
         },
@@ -160,9 +160,9 @@
         {
           "trigger": "RED primary: 3M return",
           "threshold": "\u2264 -15%",
-          "current": -0.14433324722458757,
+          "current": -0.14420264896015716,
           "fired": false,
-          "distance": -0.00566675277541243,
+          "distance": -0.00579735103984284,
           "unit": "fraction",
           "note": null
         },
@@ -189,7 +189,7 @@
         {
           "trigger": "RED composite: 3M return",
           "threshold": "\u2264 -8%",
-          "current": -0.14433324722458757,
+          "current": -0.14420264896015716,
           "fired": true,
           "distance": 0.0,
           "unit": "fraction",
@@ -280,9 +280,9 @@
     }
   },
   "metrics": {
-    "gld_price": 327.5150146484375,
-    "ma_200": 387.8587748718262,
-    "pct_above_200dma": -0.15558178422888638,
+    "gld_price": 327.56500244140625,
+    "ma_200": 387.859024810791,
+    "pct_above_200dma": -0.1554534470321993,
     "pct_above_200dma_pctile_5y": 1,
     "pct_above_200dma_pctile_5y_explain": null,
     "flows": {
@@ -340,7 +340,7 @@
       "3M": {
         "days": 63,
         "available": true,
-        "ret": -0.14433324722458757,
+        "ret": -0.14420264896015716,
         "ret_pctile_5y": 4,
         "ret_pctile_5y_explain": null,
         "max_drawdown": -0.16212485767046395,
@@ -350,7 +350,7 @@
       "6M": {
         "days": 126,
         "available": true,
-        "ret": -0.1338560536873059,
+        "ret": -0.1337238563151766,
         "ret_pctile_5y": 8,
         "ret_pctile_5y_explain": null,
         "max_drawdown": -0.24724926887420964,
@@ -360,7 +360,7 @@
       "1Y": {
         "days": 252,
         "available": true,
-        "ret": -0.17893403539546232,
+        "ret": -0.1788087181623077,
         "ret_pctile_5y": 1,
         "ret_pctile_5y_explain": null,
         "max_drawdown": -0.3502117060852569,
@@ -370,7 +370,7 @@
       "3Y": {
         "days": 756,
         "available": true,
-        "ret": 0.7082986259290217,
+        "ret": 0.7085593592518387,
         "ret_pctile_5y": 17,
         "ret_pctile_5y_explain": null,
         "max_drawdown": -0.3502117060852569,
@@ -380,7 +380,7 @@
       "5Y": {
         "days": 1260,
         "available": true,
-        "ret": 0.9426716991678851,
+        "ret": 0.9429682042634102,
         "ret_pctile_5y": 75,
         "ret_pctile_5y_explain": null,
         "max_drawdown": -0.3502117060852569,
