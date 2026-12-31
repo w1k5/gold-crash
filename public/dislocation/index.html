@@ -135,6 +135,7 @@
       <span class="pill"><strong id="asof">As of</strong> <span id="asofVal" class="skeleton">Loading…</span></span>
       <span class="pill"><strong>Rule</strong> <span id="ruleVal" class="skeleton">Loading…</span></span>
     </div>
+    <details id="inputHealth" style="font-size:14px;line-height:1.6;margin:12px 0"></details>
     <p class="tiny" id="dataDatesVal">Data dates: Loading…</p>
     <p class="tiny" id="feedDatesVal"></p>
     <p class="tiny" id="countingVal">Signal counting: Loading…</p>
@@ -156,7 +157,7 @@
       <div class="gauge">
         <p class="gaugeLabel">Liquidity Regime</p>
         <p id="liquidityVal" class="gaugeValue" style="font-size:20px;">—</p>
-        <p class="tiny">Confidence: <span id="confidenceVal">—</span></p>
+        <p class="tiny">Input freshness score: <span id="confidenceVal">—</span></p>
       </div>
     </div>
     <p class="drivers" id="driversVal">Top drivers: loading…</p>
@@ -169,7 +170,7 @@
         <div class="statusLine">
           <span id="statusBadge" class="badge b-muted">Loading…</span>
           <span class="pill"><strong>Signals today</strong> <span id="countVal" class="skeleton">—</span></span>
-          <span class="pill"><strong>Yesterday</strong> <span id="yCountVal" class="skeleton">—</span></span>
+          <span class="pill"><strong>Prior session</strong> <span id="yCountVal" class="skeleton">—</span></span>
         </div>
         <p class="bigNumber" id="statusHeadline">—</p>
         <p class="help" id="statusExplain" class="skeleton">
@@ -220,6 +221,7 @@
 
 </main>
 
+<script src="../integrity.js"></script>
 <script>
   // ---- Helpers
   const fmtPct = (x) => (typeof x === 'number' && isFinite(x)) ? `${x.toFixed(2)}%` : '—';
@@ -348,7 +350,7 @@
     if (!value) {
       return 'unknown';
     }
-    const date = new Date(value);
+    const date = new Date(value.length === 10 ? value + "T00:00:00" : value);
     if (Number.isNaN(date.getTime())) {
       return value;
     }
@@ -615,7 +617,8 @@
     document.getElementById('asofVal').textContent = formatLocalDateTime(data.asof_utc);
     document.getElementById('ruleVal').textContent = `${data.rule?.k_required ?? 3} signals`;
     document.getElementById('countVal').textContent = `${data.signals_triggered_count ?? 0}`;
-    document.getElementById('yCountVal').textContent = `${data.signals_triggered_count_yesterday ?? 0}`;
+    document.getElementById('yCountVal').textContent = `${data.signals_triggered_count_yesterday ?? '—'}`;
+    showQuality(data, data.asof_utc);
     const dataDates = data.data_dates || {};
     const sessionDate = formatLocalDate(dataDates.equity_session_date);
     const equitiesDate = formatLocalDate(dataDates.equities_close_utc);
@@ -632,7 +635,7 @@
       `Data dates: equity session ${sessionDate}; equities close ${equitiesDate}; VIX close ${vixDate} (${staleNote})${staleReasons}.`;
 
     const inputs = {...(dataDates.fred_inputs || {}), ...(dataDates.gold_inputs || {})};
-    document.getElementById('feedDatesVal').textContent = Object.entries(inputs).map(([key, q]) =>
+    document.getElementById('feedDatesVal').textContent = data.quality ? '' : Object.entries(inputs).map(([key, q]) =>
       `${key}: ${q.source_date || 'unavailable'}${q.stale_days == null ? '' : ` (${q.stale_days} business days lag)`}`
     ).join(' • ');
 

@@ -7,9 +7,16 @@ on:
   push:
     branches: [main]
     paths:
+      - "scripts/integrity.py"
+      - "scripts/history.py"
+      - "scripts/publish.sh"
       - "scripts/dislocation_detector.py"
       - "scripts/gold_positioning.py"
       - ".github/workflows/dislocation.yml"
+
+concurrency:
+  group: refresh-dislocation-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   update:
@@ -19,6 +26,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -35,16 +44,6 @@ jobs:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: |
           python scripts/dislocation_detector.py --output dislocation.json
-          cp dislocation.json public/dislocation.json
 
-      - name: Commit updated dislocation data
-        run: |
-          if git status --porcelain dislocation.json public/dislocation.json | grep -q .; then
-            git config user.name "github-actions[bot]"
-            git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add dislocation.json public/dislocation.json
-            git commit -m "Update dislocation data"
-            git push
-          else
-            echo "No dislocation changes to commit."
-          fi
+      - name: Publish data and history
+        run: bash scripts/publish.sh dislocation

@@ -11,6 +11,11 @@ from datetime import datetime, timedelta, timezone
 from statistics import pstdev
 from typing import Dict, List, Tuple
 
+if __package__:
+    from . import integrity
+else:
+    import integrity
+
 SLV_YAHOO_CHART_URL = "https://query1.finance.yahoo.com/v8/finance/chart/SLV?interval=1d&range=10y"
 FRED_SERIES = {
     "dfii10": "DFII10",
@@ -261,7 +266,7 @@ def build_payload(
         regime_triggers.append("macro_headwind")
 
     if severe:
-        regime, action, conf = "RED", "Defensive", "High"
+        regime, action = "RED", "Defensive"
         reason_labels = {
             "deep_drawdown": "deep drawdown",
             "high_shock": "high shock",
@@ -272,13 +277,13 @@ def build_payload(
         reasons = [reason_labels[r] for r in regime_triggers if r in {"deep_drawdown", "high_shock", "credit_stress", "macro_headwind"}] or ["stress conditions"]
         desc = f"Breakdown / stress regime driven by {', '.join(reasons)}."
     elif trend_score >= 70 and deterioration:
-        regime, action, conf = "ORANGE", "Trim / tighten risk", "Medium"
+        regime, action = "ORANGE", "Trim / tighten risk"
         desc = "Extended + early deterioration: one or more stress pillars are active."
     elif trend_score >= 70:
-        regime, action, conf = "BLUE", "Hold / add on pullbacks", "Medium"
+        regime, action = "BLUE", "Hold / add on pullbacks"
         desc = "Extended, but intact: upside trend remains in place without confirmed breakdown."
     else:
-        regime, action, conf = "GREEN", "Accumulate / hold core", "Medium"
+        regime, action = "GREEN", "Accumulate / hold core"
         desc = "Normal / constructive: trend is healthy and stress signals are mostly quiet."
 
     risk_appetite = "Risk-off" if risk_score >= 70 else ("Mixed" if risk_score >= 45 else "Risk-on")
@@ -359,18 +364,25 @@ def build_payload(
     stability["missing"] = [k for k, ok in stability_candidates.items() if not ok]
 
     last_slv = dates[-1].date().isoformat()
+    today = integrity.eastern_day()
+    quality = integrity.daily_quality({"SLV": slv_rows, **{
+        series: fred_rows.get(key, []) for key, series in FRED_SERIES.items()
+    }}, "SLV", today)
     fred_last_dates = [rows[-1][0].date().isoformat() for rows in fred_rows.values() if rows]
     fred_last = max(fred_last_dates) if fred_last_dates else "n/a"
 
     return {
         "title": "Silver Risk Monitor (SLV)",
         "subtitle": "Outcome first: regime, drivers, and what changes next.",
-        "as_of": datetime.now(timezone.utc).date().isoformat(),
+        "as_of": today.isoformat(),
         "data_dates": f"SLV through {last_slv} · FRED through {fred_last}",
         "regime": regime,
         "stability": stability,
         "action_bias": action,
-        "confidence": conf,
+        "confidence": quality["label"],
+        "quality": quality,
+        "session": last_slv,
+        "session_baseline": previous_stability_streak,
         "regime_description": desc,
         "top_drivers": [
             f"Trend/extension score is {trend_score}/100 (distance vs 200DMA: {fmt_pct(dist200[latest])})",
@@ -420,64 +432,27 @@ def main() -> None:
     parser.add_argument("--output", default="silver.json")
     args = parser.parse_args()
 
-    prev_stability_streak = 0
+    previous = {}
     if os.path.exists(args.output):
+        with open(args.output, encoding="utf-8") as handle:
+            previous = json.load(handle)
+
+    slv = fetch_slv_prices()
+    session = slv[-1][0].date().isoformat()
+    streak = previous.get("stability", {}).get("streak", 0)
+    if not previous.get("session") and previous.get("data_dates", "").startswith("SLV through " + session):
+        streak = max(streak - 1, 0)
+    prior = integrity.baseline(previous, session, streak)
+    api_key = os.getenv("FRED_API_KEY", "").strip()
+    fred = {}
+    for key, series in FRED_SERIES.items():
         try:
-            with open(args.output, "r", encoding="utf-8") as f:
-                previous = json.load(f)
-            if isinstance(previous, dict):
-                prev_stability_streak = int((previous.get("stability") or {}).get("streak", 0) or 0)
-        except (OSError, json.JSONDecodeError, ValueError, TypeError):
-            prev_stability_streak = 0
+            fred[key] = fetch_fred(series, api_key) if api_key else []
+        except (OSError, ValueError, KeyError, TypeError):
+            fred[key] = []
+    payload = build_payload(slv, fred, previous_stability_streak=prior)
 
-    try:
-        slv = fetch_slv_prices()
-        api_key = os.getenv("FRED_API_KEY", "").strip()
-        fred: Dict[str, List[Tuple[datetime, float]]] = {}
-        for k, series in FRED_SERIES.items():
-            if not api_key:
-                fred[k] = []
-                continue
-            try:
-                fred[k] = fetch_fred(series, api_key)
-            except Exception:
-                fred[k] = []
-        payload = build_payload(slv, fred, previous_stability_streak=prev_stability_streak)
-    except Exception as exc:
-        payload = {
-            "title": "Silver Risk Monitor (SLV)",
-            "subtitle": "Outcome first: regime, drivers, and what changes next.",
-            "as_of": datetime.now(timezone.utc).date().isoformat(),
-            "data_dates": "Data fetch unavailable in current environment",
-            "regime": "BLUE",
-            "stability": {
-                "score_0_100": 0,
-                "is_stabilizing": False,
-                "label": "unstable",
-                "streak": 0,
-                "reasons": ["insufficient_data"],
-            },
-            "action_bias": "Hold / add on pullbacks",
-            "confidence": "Low",
-            "regime_description": "Fallback payload due to data-fetch failure.",
-            "top_drivers": [f"Data fetch error: {exc}"],
-            "what_changes_next": {"escalate": ["Awaiting live data"], "deescalate": ["Awaiting live data"]},
-            "now_cards": {"event_risk_1_5d": 50, "fragility_1_3m": 50, "liquidity_regime": "Mixed"},
-            "pillars": [],
-            "signals": [],
-            "rules": [],
-            "sources": {
-                "slv": SLV_YAHOO_CHART_URL,
-                "dfii10": "https://fred.stlouisfed.org/series/DFII10",
-                "t10yie": "https://fred.stlouisfed.org/series/T10YIE",
-                "hy_spread": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
-            },
-            "notes": {"fetch_ok": False}
-        }
-
-    with open(args.output, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=2)
-        f.write("\n")
+    integrity.save_snapshot(args.output, payload)
 
 
 if __name__ == "__main__":

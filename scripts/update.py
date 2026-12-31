@@ -19,6 +19,11 @@ from zipfile import ZipFile
 import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
 
+if __package__:
+    from . import integrity
+else:
+    import integrity
+
 
 FRED_SERIES = {
     "real10": "DFII10",
@@ -76,7 +81,7 @@ def fetch_url(url: str, timeout: int = 20) -> str:
                     continue
             return raw.decode("utf-8", errors="replace")
     except URLError as exc:
-        raise DataFetchError(f"Failed to fetch {url}: {exc}") from exc
+        raise DataFetchError(f"Failed to fetch {url.split('?')[0]} ({type(exc).__name__})") from exc
 
 
 def parse_stooq_csv(csv_text: str) -> List[Tuple[datetime, Decimal]]:
@@ -299,7 +304,10 @@ def fetch_fred_series(series_id: str, api_key: str, reference_date: datetime) ->
         "&sort_order=asc"
         f"&observation_start={observation_start.isoformat()}"
     )
-    payload = fetch_url(url)
+    try:
+        payload = fetch_url(url)
+    except DataFetchError as exc:
+        raise DataFetchError(f"Unavailable FRED series {series_id}") from exc
     data = json.loads(payload)
     observations = data.get("observations", [])
     rows: List[Tuple[datetime, Decimal]] = []
@@ -1240,22 +1248,13 @@ def main() -> int:
     args = parser.parse_args()
 
     status = Status(fetch_ok=False, flag=None, issue_title=None, issue_body=None, error=None)
-    previous_state = {}
-    previous_regime = {}
-    previous_regime_state = None
-    if os.path.exists(args.output):
-        try:
-            with open(args.output, "r", encoding="utf-8") as handle:
-                previous_data = json.load(handle)
-                if isinstance(previous_data, dict):
-                    previous_regime = previous_data.get("regime", {}) or {}
-                    previous_state = previous_data.get("state", {}) or {}
-                    previous_regime_state = previous_regime.get("state") or previous_data.get("flag")
-        except (OSError, json.JSONDecodeError):
-            previous_state = {}
-            previous_regime = {}
-            previous_regime_state = None
     try:
+        previous_data = {}
+        if os.path.exists(args.output):
+            with open(args.output, encoding="utf-8") as handle:
+                previous_data = json.load(handle)
+        previous_regime = previous_data.get("regime", {})
+        previous_regime_state = previous_regime.get("state") or previous_data.get("flag")
         api_key = os.environ.get("FRED_API_KEY")
         if not api_key:
             raise DataFetchError("FRED_API_KEY is not set")
@@ -1446,15 +1445,29 @@ def main() -> int:
             for label, days in HORIZON_WINDOWS.items()
         }
 
-        persistence = previous_regime.get("persistence", {}) if isinstance(previous_regime, dict) else {}
-        red_enter_streak = int(
-            persistence.get("red_enter_streak", previous_state.get("red_streak", 0) or 0) or 0
-        )
-        red_exit_streak = int(
-            persistence.get("red_exit_streak", previous_state.get("no_red_streak", 0) or 0) or 0
-        )
-        prior_stability = previous_regime.get("stability", {}) if isinstance(previous_regime, dict) else {}
-        stability_streak = int(prior_stability.get("streak", persistence.get("stability_streak", 0) or 0) or 0)
+        session = gld_dates[-1].date().isoformat()
+        quality = integrity.daily_quality({
+            "GLD": gld_rows, "Holdings": holdings_rows, "DFII10": fred_rows,
+            "DGS10": fred_nom10_rows, "DGS2": fred_nom2_rows, "T10YIE": fred_be10_rows,
+        }, "GLD", now_et.date())
+        legacy = previous_data.get("state") or {}
+        seed = {
+            "red_enter_streak": legacy.get("red_streak") or 0,
+            "red_exit_streak": legacy.get("no_red_streak") or 0,
+            "state": previous_regime_state,
+            **previous_regime.get("persistence", {}),
+            "stability_streak": previous_regime.get("stability", {}).get("streak", previous_regime.get("persistence", {}).get("stability_streak", 0)),
+        }
+        # Older snapshots lack a trading date. Only infer a replay when the
+        # publication and closing price are both consistent with this session.
+        if (not previous_data.get("session") and previous_data.get("updated_at", "")[:10] >= session
+                and previous_data.get("metrics", {}).get("gld_price") == float(gld_prices[-1])):
+            for key in ("red_enter_streak", "red_exit_streak", "stability_streak"):
+                seed[key] = max(0, seed[key] - 1)
+        prior = integrity.baseline(previous_data, session, seed)
+        red_enter_streak = prior.get("red_enter_streak", 0)
+        red_exit_streak = prior.get("red_exit_streak", 0)
+        stability_streak = prior.get("stability_streak", 0)
 
         primary_horizon = horizons.get("3M", {})
         primary_ret_value = (
@@ -1480,7 +1493,7 @@ def main() -> int:
             corr20_today,
             cut_classifier.get("label"),
             cut_classifier.get("cuts_priced"),
-            previous_regime_state,
+            prior["state"],
             red_enter_streak,
             red_exit_streak,
         )
@@ -1563,6 +1576,9 @@ def main() -> int:
         }
 
         data = {
+            "session": session,
+            "session_baseline": prior,
+            "quality": quality,
             "updated_at": now_et.isoformat(),
             "sources": {
                 "gld_prices": GLD_YAHOO_CHART_URL,
@@ -1593,9 +1609,7 @@ def main() -> int:
         output_dir = os.path.dirname(args.output)
         if output_dir:
             os.makedirs(output_dir, exist_ok=True)
-        with open(args.output, "w", encoding="utf-8") as handle:
-            json.dump(data, handle, indent=2, sort_keys=True)
-            handle.write("\n")
+        integrity.save_snapshot(args.output, data)
 
         status.fetch_ok = True
         status.flag = regime_state

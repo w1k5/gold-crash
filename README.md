@@ -9,7 +9,7 @@ This project is designed to **describe regimes and transitions**, not to forecas
 
 * Fetches:
 
-  * GLD daily prices (Stooq CSV; no API key)
+  * GLD daily prices (Yahoo with Stooq fallback)
   * GLD holdings (SPDR CSV)
   * US real yields and rates data from FRED (API key required)
 * Computes:
@@ -147,18 +147,48 @@ The dashboard includes a **cut-style classifier** to explain *why* real yields a
 
 This is explanatory context only; it does not directly set the regime.
 
-## Automation
+## Automation and input health
 
-* Runs daily via GitHub Actions
-* Scheduled for **07:05 America/New_York**
+| Workflow | Daily UTC | Session key | Daily observations |
+| --- | --- | --- | --- |
+| Gold | 12:05 | GLD price date | Yahoo GLD (Stooq fallback), SPDR holdings, FRED DFII10, DGS10, DGS2 and T10YIE |
+| Dislocation | 17:00 | Latest common SPY, GLD and HYG date | Yahoo SPY, GLD, HYG, RSP, VIX, 2561.JP and JPY=X, SPDR holdings, FRED high-yield OAS, SOFR, IORB, TGCR rate and volume, DGS10 |
+| Silver | 17:15 | SLV price date | Yahoo SLV, FRED DFII10, T10YIE and high-yield OAS |
 
-  * Cron uses 12:05 UTC (07:05 EST; 08:05 EDT)
-* On each run:
+Schedules are unchanged. Actual start times vary. Daily Yahoo bars may still be
+in progress. Revisions replace the same session and replay its starting state.
+Gold issue notifications compare against the last published regime.
+A failed primary fetch fails the job and leaves the last published data intact.
 
-  * Updates `data.json`
-  * Updates the dashboard
-  * Evaluates regime transitions
-  * Conditionally updates GitHub Issues
+The quality panel reports current, delayed within tolerance, stale, or missing
+observations. The default tolerance is one weekday. CFTC gold is weekly (seven
+weekdays), and [Japan's monthly yield](https://fred.stlouisfed.org/series/IRLTLT01JPM156N)
+uses 35 weekdays from the period label, which can precede release by weeks.
+A stale Japan yield excludes the spread check without blocking the detector.
+USD/JPY has a FRED fallback as described below. Gold and Silver compare dates
+with the Eastern run date. Detector market prices use the run date, while its
+FRED and positioning checks use the shared equity session. Weekdays ignore
+holidays. These labels describe observation age. They do not validate prices
+or estimate predictive accuracy. A publication over three calendar days old
+also triggers a browser warning.
+
+### Snapshot archives
+
+The workflows publish the latest JSON and a compact history in both the root
+and `public/`. Each archive keeps the last observation for each date, sorted
+oldest first. Legacy Gold data only supplies a publication date, flagged with
+`date_basis: publication`. Missing observations are never interpolated.
+Legacy counters are inherited, with a one-step adjustment for an apparent
+same-session rerun. Historical counts are not retrospectively recalculated.
+
+Run `python scripts/history.py gold` after generating a snapshot, substituting
+`silver` or `dislocation` as needed. Add `--backfill HEAD` in a full clone to
+merge historical snapshots from first-parent commits before applying the
+working snapshot. The first workflow run after migration does this automatically.
+The comparison uses the last available earlier date, even across calendar gaps.
+
+Run `python -m unittest discover -s tests` with pandas and requests installed,
+and `node --test tests/*.js` for frontend checks.
 
 ## Setup
 
@@ -199,7 +229,7 @@ python scripts/update.py --output data.json --status-file /tmp/monitor_status.js
 
 ## Data sources
 
-* GLD prices (Stooq):
+* GLD prices (Stooq fallback):
   [https://stooq.com/q/d/l/?s=gld.us&i=d](https://stooq.com/q/d/l/?s=gld.us&i=d)
 * GLD holdings (SPDR):
   [https://www.spdrgoldshares.com/assets/dynamic/GLD/GLD_US_archive_EN.csv](https://www.spdrgoldshares.com/assets/dynamic/GLD/GLD_US_archive_EN.csv)

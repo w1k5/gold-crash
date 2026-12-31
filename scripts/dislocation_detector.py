@@ -10,6 +10,11 @@ from datetime import datetime, timezone
 from statistics import median
 from typing import Dict, List, Optional
 
+if __package__:
+    from . import integrity
+else:
+    import integrity
+
 import pandas as pd
 import requests
 
@@ -1077,11 +1082,8 @@ def summarize_dislocation(
 def load_previous_summary(path: str) -> Optional[Dict[str, object]]:
     if not os.path.exists(path):
         return None
-    try:
-        with open(path, "r", encoding="utf-8") as handle:
-            return json.load(handle)
-    except (OSError, json.JSONDecodeError):
-        return None
+    with open(path, encoding="utf-8") as handle:
+        return json.load(handle)
 
 
 def main() -> None:
@@ -1101,12 +1103,15 @@ def main() -> None:
     spy = fetch_market_daily(args.spy_symbol)
     gld = fetch_market_daily(args.gld_symbol)
     hyg = fetch_market_daily(args.hyg_symbol)
-    jgb_etf = fetch_market_daily(DEFAULT_TICKERS["jgb_etf"], require_volume=True)
+    try:
+        jgb_etf = fetch_market_daily(DEFAULT_TICKERS["jgb_etf"], require_volume=True)
+    except (requests.RequestException, ValueError):
+        jgb_etf = None
 
     rsp = None
     try:
         rsp = fetch_market_daily(DEFAULT_TICKERS["equity_equal_weight"], require_volume=True)
-    except ValueError:
+    except (requests.RequestException, ValueError):
         pass
 
     vix = None
@@ -1118,7 +1123,7 @@ def main() -> None:
         try:
             vix = fetch_market_daily(candidate, require_volume=False)
             break
-        except ValueError:
+        except (requests.RequestException, ValueError):
             continue
     if vix is None:
         print(f"Warning: Unable to fetch VIX data from Yahoo. Tried: {tried}")
@@ -1129,12 +1134,12 @@ def main() -> None:
         for key, series_id in DEFAULT_FRED_SERIES.items():
             try:
                 fred_map[key] = fetch_fred_series(series_id, api_key)
-            except requests.RequestException:
+            except (requests.RequestException, ValueError, KeyError, TypeError):
                 continue
         if args.fred_series and args.fred_series not in DEFAULT_FRED_SERIES.values():
             try:
                 fred_map["legacy"] = fetch_fred_series(args.fred_series, api_key)
-            except requests.RequestException:
+            except (requests.RequestException, ValueError, KeyError, TypeError):
                 pass
 
     usdjpy_source = "FRED"
@@ -1170,10 +1175,36 @@ def main() -> None:
         gold_holdings=gold_holdings,
         usdjpy_source=usdjpy_source,
     )
-    summary = summarize_dislocation(signals, meta, k_required=args.k, previous_summary=previous_summary)
+    session = meta.equity_session_date
+    if not session:
+        raise ValueError("No shared equity session")
+    previous = previous_summary or {}
+    keys = ("status", "rule_version", "last_confirmed_dislocation_session", "rule",
+            "signals_triggered_count", "dislocation", "transitions")
+    seed = {key: previous[key] for key in keys if key in previous}
+    if previous:
+        seed["data_dates"] = {"equity_session_date": previous["data_dates"]["equity_session_date"]}
+    # Legacy snapshots have a dated count but no replayable baseline.
+    legacy_session = previous.get("data_dates", {}).get("equity_session_date")
+    if legacy_session and session < legacy_session:
+        raise ValueError("Equity session moved backwards")
+    if not previous.get("session") and legacy_session == session:
+        seed["signals_triggered_count"] = previous.get("signals_triggered_count_yesterday")
+    prior = integrity.baseline(previous, session, seed)
+    summary = summarize_dislocation(signals, meta, k_required=args.k, previous_summary=prior)
+    summary.update(session=session, session_baseline=prior)
+    summary["signals_triggered_count_yesterday"] = prior.get("signals_triggered_count")
+    today = integrity.eastern_day()
+    inputs = {**meta.fred_inputs, **meta.gold_inputs}
+    for key, frame in {"SPY": spy, "GLD": gld, "HYG": hyg, "RSP": rsp,
+                       "VIX": vix, "Japan bond ETF": jgb_etf}.items():
+        observed = frame.index.max().date().isoformat() if frame is not None and not frame.empty else None
+        inputs[key] = integrity.freshness(observed, today)
+    inputs["Shared session"] = integrity.freshness(session, today)
+    critical = {"Shared session", "VIX", "SPY", "GLD", "HYG"} | (set(meta.fred_inputs) - NONBLOCKING_FRED_INPUTS)
+    summary["quality"] = integrity.assess(inputs, critical)
 
-    with open(args.output, "w", encoding="utf-8") as handle:
-        json.dump(summary, handle, indent=2)
+    integrity.save_snapshot(args.output, summary)
 
     print(json.dumps({
         "wrote": args.output,

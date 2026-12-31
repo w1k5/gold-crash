@@ -114,7 +114,6 @@
       hardAsset: 'Hard-asset-heavy lens: focus on liquidation vs inflation signals before changing conviction.'
     };
     const STATE_RANK = { GREEN: 0, BLUE: 1, ORANGE: 2, RED: 3 };
-    const HISTORY_KEY = 'gold-risk-monitor-history-v1';
     const percentileContext = (value) => {
       if (value == null) return 'N/A';
       if (value <= 20) return 'low';
@@ -192,28 +191,9 @@
       const pct = 100 - (Math.abs(row.distance) / denominator) * 100;
       return Math.max(0, Math.min(99, pct));
     };
-    const loadHistory = () => {
-      try {
-        const parsed = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (error) {
-        return [];
-      }
-    };
-    const saveHistory = (history) => {
-      localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(-120)));
-    };
-    const pushSnapshot = (snapshot) => {
-      const history = loadHistory();
-      const next = history.filter((item) => item.updated_at !== snapshot.updated_at);
-      next.push(snapshot);
-      next.sort((a, b) => (a.updated_at < b.updated_at ? -1 : 1));
-      saveHistory(next);
-      return next;
-    };
     const lastFivePoints = (series, formatter) => series.slice(-5).map((point) => `${point.date.slice(5)} ${formatter(point.value)}`).join(' • ');
     const formatDateTick = (isoDate) => {
-      const date = new Date(isoDate);
+      const date = new Date(isoDate.length === 10 ? isoDate + "T00:00:00" : isoDate);
       if (Number.isNaN(date.getTime())) {
         const fallback = new Date(`${isoDate}T00:00:00`);
         if (Number.isNaN(fallback.getTime())) return isoDate;
@@ -222,7 +202,7 @@
       return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
     };
     const formatDateTickWithYear = (isoDate) => {
-      const date = new Date(isoDate);
+      const date = new Date(isoDate.length === 10 ? isoDate + "T00:00:00" : isoDate);
       if (Number.isNaN(date.getTime())) {
         const fallback = new Date(`${isoDate}T00:00:00`);
         if (Number.isNaN(fallback.getTime())) return isoDate;
@@ -375,9 +355,11 @@
         <div class="why">${why}</div>
       </div>
     `;
-    fetch('data.json', { cache: 'no-store' })
-      .then((response) => response.json())
-      .then((data) => {
+    Promise.all([
+      fetch('data.json', { cache: 'no-store' }).then(response => response.json()),
+      fetch('history/gold.json', { cache: 'no-store' })
+        .then(response => response.json()).then(rows => Array.isArray(rows) ? rows : []).catch(() => []),
+    ]).then(([data, rows]) => {
         const regime = data.regime || {};
         const state = regime.state || data.flag || 'UNKNOWN';
         statusEl.textContent = state;
@@ -408,11 +390,8 @@
           asOfEl.textContent = etFormatted;
         }
 
-        const sourceCount = Object.keys(data.sources || {}).length;
-        dataDatesEl.textContent = sourceCount
-          ? `${sourceCount} inputs refreshed`
-          : 'Daily close inputs';
-        confidenceEl.textContent = state === 'RED' ? 'Elevated risk' : 'Medium';
+        dataDatesEl.textContent = data.session ? 'GLD through ' + data.session : 'Session unverified';
+        confidenceEl.textContent = showQuality(data, data.updated_at);
 
         const reasons = regime.reasons || data.flag_triggers || [];
         reasonLeadEl.innerHTML = `<strong>Why ${state} today</strong>`;
@@ -546,15 +525,15 @@
           : '';
 
         const snapshot = {
-          updated_at: data.updated_at || new Date().toISOString(),
+          updated_at: data.session || data.updated_at.slice(0, 10),
           state,
           drivers: {
-            extension_ret_pctile_90: horizons['3M']?.ret_pctile_5y,
-            extension_200dma_pctile_90: metrics.pct_above_200dma_pctile_5y,
-            extension_drawdown_pctile_70: horizons['3M']?.max_drawdown_pctile_5y,
-            deterioration_flow_divergence: flows.holdings_change_21d_pct_pctile_5y,
-            deterioration_macro_turn: macro.real_yield_change_1m_bp_pctile_5y,
-            deterioration_followthrough: macro.corr_gld_ret_vs_real_yield_chg_20d_pctile_5y,
+            return: horizons['3M']?.ret_pctile_5y,
+            extension: metrics.pct_above_200dma_pctile_5y,
+            drawdown: horizons['3M']?.max_drawdown_pctile_5y,
+            flows: flows.holdings_change_21d_pct_pctile_5y,
+            yields: macro.real_yield_change_1m_bp_pctile_5y,
+            correlation: macro.corr_gld_ret_vs_real_yield_chg_20d_pctile_5y,
           },
           spark: {
             extension: horizons['3M']?.ret,
@@ -562,36 +541,18 @@
             macro: macro.real_yield_change_1m_bp,
           },
         };
-        const history = pushSnapshot(snapshot);
-        const previous = history.length > 1 ? history[history.length - 2] : null;
-        const regimeDelta = (() => {
-          if (!previous) return 'insufficient history';
-          const prevRank = STATE_RANK[previous.state] ?? 0;
-          const currentRank = STATE_RANK[state] ?? 0;
-          if (currentRank === prevRank) return 'unchanged';
-          return currentRank > prevRank ? 'upgraded' : 'downgraded';
-        })();
-        const driverMovers = Object.entries(snapshot.drivers)
-          .map(([key, value]) => ({
-            key,
-            label: REASON_LABELS[key] || key,
-            now: value,
-            prev: previous?.drivers?.[key],
-            delta: previous?.drivers?.[key] == null || value == null ? null : value - previous.drivers[key],
-          }))
-          .filter((item) => item.delta != null)
-          .sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta))
-          .slice(0, 3);
-        const moverText = driverMovers.length
-          ? driverMovers.map((item) => `${item.label} (${item.delta > 0 ? '+' : ''}${Math.round(item.delta)} pctile)`).join(' • ')
-          : 'Top movers will appear after one additional daily snapshot.';
-        const whyText = driverMovers.length
-          ? `Regime ${regimeDelta} as ${driverMovers[0].label.toLowerCase()} moved ${driverMovers[0].delta > 0 ? 'higher' : 'lower'} vs yesterday.`
-          : 'Why-changed sentence will populate once yesterday data is available in local history.';
+        const {history, previous, movers, comparable} = goldComparison(rows, snapshot);
+        const delta = STATE_RANK[state] - STATE_RANK[previous?.state];
+        const change = !Number.isFinite(delta) ? 'Comparison unavailable'
+          : delta === 0 ? 'Unchanged' : delta > 0 ? 'Risk increased' : 'Risk decreased';
+        const basis = previous?.date_basis === 'publication' ? 'publication' : 'session';
+        const heading = previous ? 'Regime vs ' + previous.updated_at + ' (' + basis + ')' : 'Regime comparison';
+        const moverText = movers.length
+          ? movers.map(item => item.label + ' (' + (item.delta > 0 ? '+' : '') + item.delta + ' percentile points)').join(' • ')
+          : comparable ? 'No percentile changes' : 'No comparable percentiles available';
         dailyStripEl.innerHTML = `
-          <div class="daily-chip"><span class="daily-chip-title">Regime vs yesterday</span><strong>${regimeDelta}</strong></div>
+          <div class="daily-chip"><span class="daily-chip-title">${heading}</span><strong>${change}</strong></div>
           <div class="daily-chip"><span class="daily-chip-title">Top 3 percentile movers</span>${moverText}</div>
-          <div class="daily-chip"><span class="daily-chip-title">Why changed</span>${whyText}</div>
         `;
 
         const sparkHistory = history.slice(-90);

@@ -83,8 +83,8 @@ function renderRules(tbody, rules) {
     setText("title", j.title);
     setText("subtitle", j.subtitle);
     setText("as_of", j.as_of);
-    setText("data_dates", j.data_dates);
-    setText("confidence", j.confidence);
+    setText("data_dates", j.session ? "SLV through " + j.session : j.data_dates);
+    setText("confidence", showQuality(j, j.as_of));
 
     const pill = el("regime_pill");
     pill.textContent = j.regime || "—";
