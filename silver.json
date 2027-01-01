@@ -1,7 +1,7 @@
 {
   "title": "Silver Risk Monitor (SLV)",
   "subtitle": "Outcome first: regime, drivers, and what changes next.",
-  "as_of": "2026-12-31",
+  "as_of": "2027-01-01",
   "data_dates": "SLV through 2026-12-31 \u00b7 FRED through 2026-12-31",
   "regime": "RED",
   "stability": {
@@ -19,46 +19,49 @@
     ]
   },
   "action_bias": "Defensive",
-  "confidence": "Within tolerance",
+  "confidence": "Partial",
   "quality": {
-    "label": "Within tolerance",
-    "issues": [],
+    "label": "Partial",
+    "issues": [
+      "DFII10",
+      "BAMLH0A0HYM2"
+    ],
     "inputs": {
       "SLV": {
         "source_date": "2026-12-31",
-        "stale_days": 0,
+        "stale_days": 1,
         "cadence": "daily",
         "lag_tolerance_bdays": 1,
         "available": true,
         "eligible": true,
-        "status": "current"
+        "status": "delayed"
       },
       "DFII10": {
         "source_date": "2026-12-30",
-        "stale_days": 1,
+        "stale_days": 2,
         "cadence": "daily",
         "lag_tolerance_bdays": 1,
         "available": true,
-        "eligible": true,
-        "status": "delayed"
+        "eligible": false,
+        "status": "stale"
       },
       "T10YIE": {
         "source_date": "2026-12-31",
-        "stale_days": 0,
-        "cadence": "daily",
-        "lag_tolerance_bdays": 1,
-        "available": true,
-        "eligible": true,
-        "status": "current"
-      },
-      "BAMLH0A0HYM2": {
-        "source_date": "2026-12-30",
         "stale_days": 1,
         "cadence": "daily",
         "lag_tolerance_bdays": 1,
         "available": true,
         "eligible": true,
         "status": "delayed"
+      },
+      "BAMLH0A0HYM2": {
+        "source_date": "2026-12-30",
+        "stale_days": 2,
+        "cadence": "daily",
+        "lag_tolerance_bdays": 1,
+        "available": true,
+        "eligible": false,
+        "status": "stale"
       }
     }
   },
