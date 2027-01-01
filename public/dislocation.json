@@ -1,5 +1,5 @@
 {
-  "asof_utc": "2026-12-31T22:28:18.762073+00:00",
+  "asof_utc": "2027-01-01T22:31:46.437070+00:00",
   "rule_version": 2,
   "last_confirmed_dislocation_session": null,
   "persistence_applied": false,
@@ -24,8 +24,8 @@
       "triggered": false,
       "details": {
         "spy_1d_return_pct": -0.8497707448512748,
-        "spy_intraday_range_pct": 1.4472911656583856,
-        "spy_range_z": 0.6257840092840744,
+        "spy_intraday_range_pct": 1.4473080399505618,
+        "spy_range_z": 0.6258108119111995,
         "score_0_1": 0.3399082979405099,
         "counted_toward_threshold": true,
         "severity_0_100": 33.990829794050995
@@ -35,12 +35,12 @@
       "name": "liquidity_degraded_proxy",
       "triggered": false,
       "details": {
-        "spy_dollar_volume_z": 0.2484405278805949,
-        "spy_range_z": 0.6257840092840744,
+        "spy_dollar_volume_z": 0.2708702715575045,
+        "spy_range_z": 0.6258108119111995,
         "volume_interpretation": "High dollar volume contributes to stress only when paired with elevated range.",
-        "score_0_1": 0.12422026394029745,
+        "score_0_1": 0.13543513577875224,
         "counted_toward_threshold": true,
-        "severity_0_100": 12.422026394029745
+        "severity_0_100": 13.543513577875224
       }
     },
     {
@@ -208,12 +208,12 @@
       "name": "yen_strengthening_fast",
       "triggered": false,
       "details": {
-        "usdjpy": 162.75,
-        "usdjpy_5d_change_pct": 0.7060290673197134,
-        "usdjpy_20d_change_pct": 1.269362952466846,
-        "usdjpy_5d_change_z": 0.4750813503692744,
+        "usdjpy": 162.427001953125,
+        "usdjpy_5d_change_pct": 0.5061651613456286,
+        "usdjpy_20d_change_pct": 1.068381038845212,
+        "usdjpy_5d_change_z": 0.32044693195589197,
         "score_0_1": 0.0,
-        "margin": -2.7060290673197134,
+        "margin": -2.5061651613456286,
         "margin_unit": "% (5D)",
         "source_inputs": {
           "usdjpy": {
@@ -356,13 +356,13 @@
             "status": "delayed"
           },
           "gld_holdings": {
-            "source_date": "2026-12-30",
-            "stale_days": 1,
+            "source_date": "2026-12-31",
+            "stale_days": 0,
             "lag_tolerance_bdays": 1,
             "cadence": "daily",
             "available": true,
             "eligible": true,
-            "status": "delayed"
+            "status": "current"
           }
         },
         "source_url": "https://publicreporting.cftc.gov/resource/72hh-3qpy.json",
@@ -388,10 +388,10 @@
     }
   ],
   "dashboard": {
-    "crash_risk_score_1_5d": 5.226607918208892,
-    "fragility_score_1_3m": 20.931241770157992,
+    "crash_risk_score_1_5d": 5.563054073362535,
+    "fragility_score_1_3m": 21.099464847734815,
     "liquidity_regime_label": "Normal",
-    "confidence_score": 30.0,
+    "confidence_score": 35.0,
     "confidence_penalties": {
       "vix": 0,
       "hy_oas": 5,
@@ -403,11 +403,11 @@
       "usdjpy": 0,
       "jgb10": 40,
       "cftc_gold": 0,
-      "gld_holdings": 5
+      "gld_holdings": 0
     },
     "confidence_notes": "Input-freshness score, not a probability. Daily observation lags reduce confidence; weekly/monthly series use cadence tolerances.",
     "pillar_scores": {
-      "liquidity_funding": 12.422026394029745,
+      "liquidity_funding": 13.543513577875224,
       "credit_stress": 0.0,
       "volatility_convexity": 5.999999999999872,
       "correlation_liquidation": 0.0,
@@ -539,13 +539,13 @@
         "status": "delayed"
       },
       "gld_holdings": {
-        "source_date": "2026-12-30",
-        "stale_days": 1,
+        "source_date": "2026-12-31",
+        "stale_days": 0,
         "lag_tolerance_bdays": 1,
         "cadence": "daily",
         "available": true,
         "eligible": true,
-        "status": "delayed"
+        "status": "current"
       }
     }
   },
@@ -1179,7 +1179,8 @@
   "quality": {
     "label": "Partial",
     "issues": [
-      "jgb10"
+      "jgb10",
+      "Japan bond ETF"
     ],
     "inputs": {
       "hy_oas": {
@@ -1280,61 +1281,16 @@
         "status": "delayed"
       },
       "gld_holdings": {
-        "source_date": "2026-12-30",
-        "stale_days": 1,
+        "source_date": "2026-12-31",
+        "stale_days": 0,
         "lag_tolerance_bdays": 1,
         "cadence": "daily",
         "available": true,
         "eligible": true,
-        "status": "delayed"
+        "status": "current"
       },
       "SPY": {
         "source_date": "2026-12-31",
-        "stale_days": 0,
-        "cadence": "daily",
-        "lag_tolerance_bdays": 1,
-        "available": true,
-        "eligible": true,
-        "status": "current"
-      },
-      "GLD": {
-        "source_date": "2026-12-31",
-        "stale_days": 0,
-        "cadence": "daily",
-        "lag_tolerance_bdays": 1,
-        "available": true,
-        "eligible": true,
-        "status": "current"
-      },
-      "HYG": {
-        "source_date": "2026-12-31",
-        "stale_days": 0,
-        "cadence": "daily",
-        "lag_tolerance_bdays": 1,
-        "available": true,
-        "eligible": true,
-        "status": "current"
-      },
-      "RSP": {
-        "source_date": "2026-12-31",
-        "stale_days": 0,
-        "cadence": "daily",
-        "lag_tolerance_bdays": 1,
-        "available": true,
-        "eligible": true,
-        "status": "current"
-      },
-      "VIX": {
-        "source_date": "2026-12-31",
-        "stale_days": 0,
-        "cadence": "daily",
-        "lag_tolerance_bdays": 1,
-        "available": true,
-        "eligible": true,
-        "status": "current"
-      },
-      "Japan bond ETF": {
-        "source_date": "2026-12-30",
         "stale_days": 1,
         "cadence": "daily",
         "lag_tolerance_bdays": 1,
@@ -1342,14 +1298,59 @@
         "eligible": true,
         "status": "delayed"
       },
-      "Shared session": {
+      "GLD": {
         "source_date": "2026-12-31",
-        "stale_days": 0,
+        "stale_days": 1,
         "cadence": "daily",
         "lag_tolerance_bdays": 1,
         "available": true,
         "eligible": true,
-        "status": "current"
+        "status": "delayed"
+      },
+      "HYG": {
+        "source_date": "2026-12-31",
+        "stale_days": 1,
+        "cadence": "daily",
+        "lag_tolerance_bdays": 1,
+        "available": true,
+        "eligible": true,
+        "status": "delayed"
+      },
+      "RSP": {
+        "source_date": "2026-12-31",
+        "stale_days": 1,
+        "cadence": "daily",
+        "lag_tolerance_bdays": 1,
+        "available": true,
+        "eligible": true,
+        "status": "delayed"
+      },
+      "VIX": {
+        "source_date": "2026-12-31",
+        "stale_days": 1,
+        "cadence": "daily",
+        "lag_tolerance_bdays": 1,
+        "available": true,
+        "eligible": true,
+        "status": "delayed"
+      },
+      "Japan bond ETF": {
+        "source_date": "2026-12-30",
+        "stale_days": 2,
+        "cadence": "daily",
+        "lag_tolerance_bdays": 1,
+        "available": true,
+        "eligible": false,
+        "status": "stale"
+      },
+      "Shared session": {
+        "source_date": "2026-12-31",
+        "stale_days": 1,
+        "cadence": "daily",
+        "lag_tolerance_bdays": 1,
+        "available": true,
+        "eligible": true,
+        "status": "delayed"
       }
     }
   }
